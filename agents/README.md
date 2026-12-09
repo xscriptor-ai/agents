@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>189 agents</strong> across <strong>27 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>200 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -19,6 +19,7 @@
   <li><a href="#web-frontend">Web / Frontend</a></li>
   <li><a href="#web-backend">Web / Backend</a></li>
   <li><a href="#languages">Languages</a></li>
+  <li><a href="#rust">Rust</a></li>
   <li><a href="#mobile">Mobile</a></li>
   <li><a href="#data-ml">Data & ML</a></li>
   <li><a href="#cloud">Cloud</a></li>
@@ -244,6 +245,33 @@ cp agents/general/*.md ~/.config/opencode/agents/
     <tr><td>VS Code LSP Extension</td><td><code>languages/vscode-lsp-extension.md</code></td><td>Language Server Protocol, IntelliSense, diagnostics</td></tr>
     <tr><td>VS Code Debug Extension</td><td><code>languages/vscode-debug-extension.md</code></td><td>Debug Adapter Protocol, debuggers, debug UI</td></tr>
     <tr><td>VS Code UI Extension</td><td><code>languages/vscode-ui-extension.md</code></td><td>Webviews, TreeViews, commands, custom editors, status bar</td></tr>
+  </tbody>
+</table>
+
+<h2 id="rust">Rust</h2>
+
+<p>See <a href="rust/">rust/</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Agent</th>
+      <th>File</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Rust Async</td><td><code>rust/rust-async.md</code></td><td>Async/concurrency: Tokio, cancellation safety, structured concurrency, channels, backpressure, async traits</td></tr>
+    <tr><td>Rust Data</td><td><code>rust/rust-data.md</code></td><td>Data/persistence: sqlx, Diesel, SeaORM, migrations, pooling, query performance</td></tr>
+    <tr><td>Rust Macros</td><td><code>rust/rust-macros.md</code></td><td>Declarative and proc macros, syn/quote, hygiene, diagnostics, trybuild</td></tr>
+    <tr><td>Rust Migration</td><td><code>rust/rust-migration.md</code></td><td>Edition 2021-&gt;2024, MSRV, never type 1.100, v0 mangling, Cargo 1.100 changes</td></tr>
+    <tr><td>Rust Performance</td><td><code>rust/rust-performance.md</code></td><td>Profiling, PGO/AutoFDO, allocators, rayon, SIMD, benchmarks</td></tr>
+    <tr><td>Rust Reviewer</td><td><code>rust/rust-reviewer.md</code></td><td>Senior code review: ownership, APIs, async, unsafe, performance, security, tests</td></tr>
+    <tr><td>Rust Security</td><td><code>rust/rust-security.md</code></td><td>Secure coding, unsafe audit, crypto/TLS/post-quantum, secrets, supply chain/SBOM</td></tr>
+    <tr><td>Rust Testing</td><td><code>rust/rust-testing.md</code></td><td>nextest, proptest, insta, cargo-mutants, Miri, loom, fuzzing, coverage</td></tr>
+    <tr><td>Rust Tooling</td><td><code>rust/rust-tooling.md</code></td><td>Workspaces, features, Cargo lints/cooldowns, MSRV, cross-compilation, publishing</td></tr>
+    <tr><td>Rust Unsafe/FFI</td><td><code>rust/rust-unsafe-ffi.md</code></td><td>Unsafe audit, Miri, sanitizers, C ABI, pyo3 0.30, wasm-bindgen 0.2</td></tr>
+    <tr><td>Rust Web</td><td><code>rust/rust-web.md</code></td><td>axum 0.8, tower 0.5, tonic 0.14, reqwest 0.13, auth, graceful shutdown</td></tr>
   </tbody>
 </table>
 
