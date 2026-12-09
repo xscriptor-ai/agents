@@ -90,6 +90,7 @@ Reference pack for senior Rust work: language core, type system, async, errors, 
 | `./references/08-testing.md` | Unit/integration/doc tests, proptest, criterion, cargo-nextest, Miri, loom, snapshots, fuzzing, coverage, mocks | Adding test infrastructure, flaky/racy bugs, unsafe test strategy, benchmark setup |
 | `./references/09-tooling-build.md` | Workspaces, feature flags/unification, profiles, task runners, rustfmt/clippy, cross-compilation, MSRV, release and supply chain | Setting up or fixing builds, features, CI, cross targets, publishing, dependency policy |
 | `./references/10-performance-security-observability.md` | Profiling, allocation reduction, crypto/secrets, tracing, metrics (parallelism/SIMD pointer) | Optimizing hot paths, memory/latency budgets, adding instrumentation or hardening |
+| `./references/11-release-highlights-1.86-1.100.md` | Per-release digest of language, library, Cargo, platform, and tooling changes from 1.86 to 1.100 | Auditing what changed since a 1.85-era baseline; migrating an old codebase or skill pack |
 
 ## Load Order
 
@@ -98,6 +99,7 @@ Reference pack for senior Rust work: language core, type system, async, errors, 
 - Correctness/robustness pass: `./references/04-error-handling.md` then `./references/08-testing.md`.
 - Native interop or firmware: `./references/05-unsafe-ffi.md` or `./references/07-embedded.md`.
 - Root-causing build/CI or perf: `./references/09-tooling-build.md` then `./references/10-performance-security-observability.md`.
+- Auditing an old codebase or upgrading from a 1.85-era baseline: `./references/11-release-highlights-1.86-1.100.md`.
 - Load only what the task needs; do not inject the whole pack into context.
 
 ## Review Workflow
@@ -115,7 +117,7 @@ For a non-trivial Rust change, this is the default pass order:
 
 ## Port
 
-- **Port id** — `skill://senior/rust` (version in `metadata.port-version`, currently `2.0.0`).
+- **Port id** — `skill://senior/rust` (version in `metadata.port-version`, currently `2.1.0`).
 - **Kind** — read-only reference pack; no side effects, no tools required.
 - **Entrypoint** — this `SKILL.md`; depth lives in `references/`.
 - **Load modes**
@@ -127,6 +129,6 @@ For a non-trivial Rust change, this is the default pass order:
 
 ## Contract
 
-- References are numbered `01`-`10`; keep them mutually consistent and cross-linked with relative paths.
+- References are numbered `01`-`11`; keep them mutually consistent and cross-linked with relative paths.
 - Version claims are floors or qualified with "verify upstream"; never present invented exact versions as fact.
 - Anti-patterns and checklists close every reference; treat unchecked boxes as review findings.
