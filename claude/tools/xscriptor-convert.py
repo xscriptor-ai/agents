@@ -47,7 +47,8 @@ SENIOR_SKILL_NAMES = {
     "python", "rust", "secure-coding", "security", "systems", "testing",
     "typescript", "web",
     "rust-async-web", "rust-cli-tui", "rust-crypto", "rust-data",
-    "rust-embedded", "rust-observability", "rust-parallelism", "rust-system-info",
+    "rust-embedded", "rust-observability", "rust-parallelism", "rust-refactoring",
+    "rust-system-info",
 }
 
 
