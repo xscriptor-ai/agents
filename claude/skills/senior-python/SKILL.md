@@ -1,6 +1,6 @@
 ---
 name: senior-python
-description: 'Python 3.12-3.14 reference pack: language core, typing, async and concurrency,
+description: 'Python 3.12-3.15 reference pack: language core, typing, async and concurrency,
   web frameworks, data layer, testing, tooling and packaging, performance, security
   and observability, deployment. Use when writing, reviewing, debugging, upgrading,
   or shipping non-trivial Python: designing typed APIs with PEP 695 generics, fixing
@@ -14,14 +14,14 @@ description: 'Python 3.12-3.14 reference pack: language core, typing, async and 
 
 # Python
 
-Production Python for senior engineers, current through CPython 3.14. The pack assumes
+Production Python for senior engineers, current through CPython 3.15 (3.16 in development). The pack assumes
 CPython on Linux/macOS containers or serverless, `pyproject.toml`-based projects, and a
 type checker plus linter in CI. It is deliberately opinionated where the ecosystem has
 converged and flags where it has not.
 
 ## Domain Overview
 
-- **Runtime** — target Python 3.12-3.14. 3.12 is the practical floor for new code
+- **Runtime** — target Python 3.12-3.15. 3.12 is the practical floor for new code
   (PEP 695 generics, per-interpreter GIL groundwork); 3.13 adds free-threading and the
   experimental JIT; 3.14 stabilizes deferred annotations and free-threaded support.
 - **Concurrency** — one event loop per process for I/O, threads or processes for CPU,
@@ -116,7 +116,7 @@ Load only what the task needs. All paths are relative to this file.
 
 | # | Reference | Scope | Load when |
 |---|---|---|---|
-| 01 | [references/01-language-core.md](references/01-language-core.md) | 3.12-3.14 syntax and semantics: PEP 695, pattern matching, exception groups, f-strings/t-strings, dataclasses vs attrs vs pydantic, free-threading/JIT, removals | Writing new language-level code, upgrading the interpreter, deciding dataclass tooling |
+| 01 | [references/01-language-core.md](references/01-language-core.md) | 3.12-3.15 syntax and semantics: PEP 695, pattern matching, exception groups, f-strings/t-strings, dataclasses vs attrs vs pydantic, free-threading/JIT, removals | Writing new language-level code, upgrading the interpreter, deciding dataclass tooling |
 | 02 | [references/02-typing.md](references/02-typing.md) | Strict mypy/pyright, Protocols, PEP 695/696, TypedDict/Unpack, overloads, Self, assert_never, LiteralString, typing_extensions, pydantic v2 validation | Designing typed APIs, fixing checker errors, choosing runtime validation |
 | 03 | [references/03-async-concurrency.md](references/03-async-concurrency.md) | asyncio, TaskGroup, cancellation, timeouts, anyio/trio, sync-async boundaries, queues/semaphores/backpressure, threads/processes/free-threading | Debugging hangs, cancellation bugs, choosing a concurrency model |
 | 04 | [references/04-web-frameworks.md](references/04-web-frameworks.md) | FastAPI lifespan/DI/WebSockets/testing, Litestar, Starlette, Django 5.x async views/ORM, WSGI vs ASGI, middleware, errors, rate limits | Building or reviewing HTTP services and their tests |

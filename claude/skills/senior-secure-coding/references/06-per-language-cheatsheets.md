@@ -16,7 +16,7 @@ Scope: sharp-edge secure-coding rules and safe-API mappings for Python, TypeScri
 
 ## Python
 
-Depth pack: [../../python/SKILL.md](../../python/SKILL.md) (3.12-3.14 idioms, pydantic v2,
+Depth pack: [../../python/SKILL.md](../../python/SKILL.md) (3.12-3.15 idioms, pydantic v2,
 SQLAlchemy 2.0, FastAPI hardening).
 
 | Risk | Unsafe | Safe |

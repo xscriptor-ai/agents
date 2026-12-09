@@ -242,7 +242,7 @@ async def consume() -> None:
 | `ThreadPoolExecutor` | Bounded offload from asyncio | Default worker count may oversubscribe |
 | `ProcessPoolExecutor` | CPU-bound parallelism | Pickling, startup cost, memory duplication |
 | `multiprocessing.shared_memory` | Large arrays across processes | Manual lifetime; no automatic cleanup |
-| Free-threaded CPython 3.14 | CPU threads without GIL | Extension readiness; single-thread slowdown |
+| Free-threaded CPython 3.14/3.15 | CPU threads without GIL | Extension readiness; single-thread slowdown |
 
 - Start methods: `spawn` is safest and required on macOS/Windows; `fork` in a
   multi-threaded process can deadlock (locks held by threads that do not exist in the

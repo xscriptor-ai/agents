@@ -1,6 +1,6 @@
 ---
 name: senior-go
-description: 'Go reference pack (1.22-1.26): language core, concurrency, layout and
+description: 'Go reference pack (1.25-1.27): language core, concurrency, layout and
   tooling, web services, data, testing, profiling, observability, security. Covers
   generics, slices/maps helpers, iterators and range-over-func, error wrapping and
   errors.Join, defer semantics; goroutines, channels, context, errgroup, worker pools,
@@ -14,7 +14,7 @@ description: 'Go reference pack (1.22-1.26): language core, concurrency, layout 
 
 # Go
 
-Reference pack for production Go in the 1.22-1.26 window. It assumes modern modules, generics, iterators, and `log/slog`, and treats the language as a systems and backend-services tool: explicit errors, owned goroutines, bounded resources, measurable performance. The depth lives in `references/`; load only the files the task needs.
+Reference pack for production Go in the 1.25-1.27 window. It assumes modern modules, generics, iterators, and `log/slog`, and treats the language as a systems and backend-services tool: explicit errors, owned goroutines, bounded resources, measurable performance. The depth lives in `references/`; load only the files the task needs.
 
 ## Version floors
 

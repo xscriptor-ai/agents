@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>181 agents</strong> across <strong>33 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>189 agents</strong> across <strong>27 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -237,7 +237,7 @@ cp agents/general/*.md ~/.config/opencode/agents/
     <tr><td>Python Developer</td><td><code>languages/python-developer.md</code></td><td>Python: async, web frameworks, testing, packaging, data</td></tr>
     <tr><td>TypeScript Developer</td><td><code>languages/typescript-developer.md</code></td><td>TypeScript/JS: type system, runtimes, tooling, async, web</td></tr>
     <tr><td>Go Developer</td><td><code>languages/go-developer.md</code></td><td>Go: concurrency, net/http, CLI, profiling, deployment</td></tr>
-    <tr><td>Java Developer</td><td><code>languages/java-developer.md</code></td><td>Java 21+: Spring Boot, JPA, JVM tuning, virtual threads</td></tr>
+    <tr><td>Java Developer</td><td><code>languages/java-developer.md</code></td><td>Java 25+ (LTS 25; latest 27): Spring Boot 4, JPA, JVM tuning, virtual threads</td></tr>
     <tr><td>Kotlin Developer</td><td><code>languages/kotlin-developer.md</code></td><td>Kotlin: coroutines, Ktor, Exposed, multiplatform, Flow</td></tr>
     <tr><td>Rust Developer</td><td><code>languages/rust-developer.md</code></td><td>Rust: systems, async, Axum, unsafe, FFI, serde</td></tr>
     <tr><td>VS Code Language Extension</td><td><code>languages/vscode-language-extension.md</code></td><td>TextMate grammars, completions, IntelliSense</td></tr>
@@ -549,7 +549,7 @@ cp agents/general/*.md ~/.config/opencode/agents/
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a><br>
 Agents: <code>agents/</code> | Skills: <code>skills/</code> | Scripts: <code>scripts/</code></p>
 
-<p>All 181 agents (plus 24 senior agents and 21 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
+<p>All 189 agents (plus 24 senior agents and 31 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
 
 <h3>Option 1: npx (No Install)</h3>
 
@@ -570,7 +570,7 @@ npx @xscriptor/ai-agents --anthropic
 # To project
 npx @xscriptor/ai-agents --project</code></pre>
 
-<h3>All 181 Specialized Agents by Group</h3>
+<h3>All 189 Specialized Agents by Group</h3>
 
 <ul>
   <li>  <strong>General</strong> (21): code-reviewer, security-auditor, docs-writer, api-docs, refactor-agent, db-migrator, test-writer, dependency-auditor, performance-analyzer, pr-manager, release-manager, agent-creator, security-researcher, tech-researcher, research-lead, scientific-researcher, literary-researcher, cultural-researcher, psychology-researcher, trends-researcher, mega-researcher</li>

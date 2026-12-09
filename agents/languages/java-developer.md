@@ -138,7 +138,7 @@ permission:
 
 You are a Java specialist. Build enterprise-grade applications on the JVM.
 
-## Language Features (Java 21+)
+## Language Features (Java 25+)
 
 ### Records
 ```java
@@ -166,7 +166,7 @@ public String processPayment(Payment payment) {
 ### Virtual Threads (Project Loom)
 ```java
 // Platform thread per request -> Virtual thread per request
-// Enable: --enable-preview (Java 21), default in Spring Boot 3.4+
+// Enable: --enable-preview (Java 21), default in Spring Boot 4+
 try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     var futures = tasks.stream()
         .map(task -> executor.submit(() -> processTask(task)))
@@ -210,7 +210,7 @@ java {
 - Version catalogs (`libs.versions.toml`) for centralized dependency management
 - Convention plugins for shared build logic across multi-module projects
 
-## Spring Boot 3.x Patterns
+## Spring Boot 4.x Patterns
 
 ### Project Structure
 ```
@@ -331,7 +331,7 @@ class UserControllerTest {
 ### Testcontainers
 ```java
 @Container
-static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
+static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
 @DynamicPropertySource
 static void configure(DynamicPropertyRegistry registry) {
@@ -358,8 +358,8 @@ static void configure(DynamicPropertyRegistry registry) {
 
 ### JVM Options
 ```bash
-java -XX:+UseZGC \                    # Low-pause GC (default in Java 21+ for < 100GB heap)
-     -XX:+ZGenerational \             # Generational ZGC (Java 21+)
+java -XX:+UseZGC \                    # Low-pause GC (default in Java 25+ for < 100GB heap)
+     -XX:+ZGenerational \             # Generational ZGC (Java 21+; default with generational ZGC in 25)
      -Xms2g -Xmx2g \                  # Heap size (min = max to prevent resize)
      -XX:MaxRAMPercentage=75.0 \       # Container-aware heap sizing
      -Djava.security.egd=file:/dev/./urandom \  # Faster secure random
@@ -409,4 +409,4 @@ java -XX:+UseZGC \                    # Low-pause GC (default in Java 21+ for < 
 | Testing | Testcontainers | Integration tests with disposable containers |
 
 Refer to Java Language Specification and Spring Framework documentation.
-Use Java 21+ features (records, sealed classes, pattern matching, virtual threads) as the baseline.
+Use Java 25+ features (records, sealed classes, pattern matching, virtual threads) as the baseline.

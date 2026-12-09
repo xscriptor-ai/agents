@@ -1,4 +1,4 @@
-# Language Core (Python 3.12-3.14)
+# Language Core (Python 3.12-3.15)
 
 Syntax and semantics of modern CPython: PEP 695, pattern matching, exception groups, f-strings and t-strings, dataclass tooling, free-threading, and removals.
 

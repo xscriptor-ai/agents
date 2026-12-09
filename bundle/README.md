@@ -49,6 +49,14 @@ mirror references `senior-go`, `senior-python`, etc.
 | `languages/{java,kotlin}-developer` | `java-kotlin` |
 | `languages/python-developer` | `python` |
 | `languages/rust-developer`, `embedded/embedded-rust-developer` | `rust` |
+| `languages/rust-sinf-specialist` | `rust-system-info` |
+| `languages/rust-async-web-developer` | `rust-async-web` |
+| `languages/rust-observability-engineer` | `rust-observability` |
+| `languages/rust-parallelism-engineer` | `rust-parallelism` |
+| `languages/rust-cli-tui-developer` | `rust-cli-tui` |
+| `languages/rust-data-engineer` | `rust-data` |
+| `languages/rust-crypto-engineer` | `rust-crypto` |
+| `embedded/rust-embassy-developer` | `rust-embedded` |
 | `languages/typescript-developer`, `languages/vscode-*` | `typescript` |
 | `mobile/{android,ios,flutter,react-native}-developer` | `mobile` |
 | `mobile/mobile-app-secure-coding` | `mobile`, `secure-coding` |
@@ -98,16 +106,16 @@ mirror references `senior-go`, `senior-python`, etc.
 | `python` | `python` |
 | `data-ml/senior-data-platform` | `python`, `observability`, `deployment` |
 
-159 agents total.
+167 agents total.
 
 ## Currency fixes applied (79 replacements)
 
-Examples of what was corrected in the copies: Go 1.22+ → 1.24+, Java 21+ → 25+,
-Spring Boot 3.x → 4.x, postgres:16 → 18, Kotlin 2.0 → 2.2, Android target API 34
-→ 36, iOS 17+ → 18+, Reanimated 3 → 4, Flutter 3.24/Dart 3.5 → 3.35/3.9,
+Examples of what was corrected in the copies: Go 1.22+ → 1.25+, Java 21+ → 25+ (latest 27),
+Spring Boot 3.x → 4.2, postgres:16 → 18, Kotlin 2.0 → 2.5, Android target API 34
+→ 36, iOS 17+ → 18+, Reanimated 3 → 4, Flutter 3.24/Dart 3.5 → 3.50/3.14,
 `probe-run` → `probe-rs run`, C++20/23 → C++23/26, UE 5.4/docs URL, Unity 6
-label, Istio `…/v1beta1` → `v1`, Angular v17 → v20 + zoneless API, `forwardRef`
-era React Router v6 → v7, Nuxt 3 → 4, Node 18 → 22, `datetime.utcnow()` →
+label, Istio `…/v1beta1` → `v1`, Angular v17 → v22 + zoneless API, `forwardRef`
+era React Router v6 → v7, Nuxt 3 → 4, Node 18 → 26, `datetime.utcnow()` →
 `datetime.now(timezone.utc)`, CVSS v3.1 → v4.0, `crackmapexec` → NetExec,
 `hcxpcaptool` → `hcxpcapngtool`, `tfsec`/`zap-cli` → Trivy / ZAP Automation,
 `Get-WmiObject` → `Get-CimInstance`, `kextstat` → `kmutil`, `semconv/v1.20` →
@@ -130,7 +138,7 @@ still contain outdated content worth fixing in the originals:
   KServe/vLLM, CML deprecated, Terraform-only → add OpenTofu.
 - `game-dev/*`: Unity 6 label (6000.x), Zenject/Extenject → VContainer/Reflex,
   `docs.unrealengine.com` → `dev.epicgames.com/documentation`, UE 5.4 → 5.6+.
-- `github/*`: Node 18 in matrices → 22/24, `node20` action runtime,
+- `github/*`: Node 18 in matrices → 22/24/26, `node20` action runtime,
   `secret_scanning.yml` custom-pattern format unsupported, `gh issue develop`
   flag casing.
 - `privacy-engineering/*`: TCF 2.0 vs 2.2 mismatch, `datetime.utcnow()`,

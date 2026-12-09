@@ -6,12 +6,12 @@ Scope: building and reviewing Spring Boot services: dependency injection, config
 
 | Component | Range | Notes |
 | --- | --- | --- |
-| Spring Boot 3.x | 3.5+ (maintenance) | Java 17 baseline, Jakarta EE 10, Framework 6, Security 6 |
-| Spring Boot 4.x | current line | Framework 7, Jakarta EE 11, JSpecify null-safety, API versioning; verify exact versions and renamed modules upstream |
-| Java | 17+ for Boot 3.x, 21 recommended | Boot 4 targets the modern JDK; run on 21 or 25 LTS |
-| Kotlin | 2.x | K2 compiler, coroutine support; `kotlin("plugin.spring")` for open classes |
+| Spring Boot 3.x | 3.5 (OSS support ended) | Legacy; Java 17 baseline, Jakarta EE 10, Framework 6, Security 6; migrate to 4.x |
+| Spring Boot 4.x | 4.2 (current), 4.0/4.1 supported | Framework 7, Jakarta EE 11, JSpecify null-safety, API versioning; verify exact versions and renamed modules upstream |
+| Java | 17+ for Boot 3.x, 21+ for Boot 4 | Boot 4 targets the modern JDK; run on 25 LTS or 27 |
+| Kotlin | 2.0-2.5 | K2 compiler, coroutine support; `kotlin("plugin.spring")` for open classes |
 | Build | Gradle Kotlin DSL or Maven | Gradle preferred in this pack (`./06-build-tooling.md`) |
-| Native | GraalVM for JDK 21/25 | Spring AOT plus runtime hints; test thoroughly (`./10-migration-modernization.md`) |
+| Native | GraalVM for JDK 21/25/27 | Spring AOT plus runtime hints; test thoroughly (`./10-migration-modernization.md`) |
 
 Rules:
 

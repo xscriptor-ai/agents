@@ -37,7 +37,7 @@ import { db } from "@/server/db";
 import { LikeButton } from "./like-button";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;              // Next.js 15-era async params
+  const { id } = await params;              // Next.js 16-era async params
   const user = await db.user.findUniqueOrThrow({ where: { id } });
   return <main><h1>{user.name}</h1><LikeButton userId={user.id} /></main>;
 }

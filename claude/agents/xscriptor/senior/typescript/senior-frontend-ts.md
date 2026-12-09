@@ -11,7 +11,7 @@ For deep TypeScript type patterns (advanced types, module resolution), load skil
 
 ## Framework Comparison
 
-| Feature | React 19 | Next.js 15 | Vue 3 | Nuxt 3 | Angular 18 |
+| Feature | React 19.3 | Next.js 16 | Vue 3.5 | Nuxt 4 | Angular 22 |
 |---------|----------|------------|-------|--------|------------|
 | Rendering | CSR/SSR via framework | RSC, SSR, SSG, ISR | CSR/SSR via Nuxt | SSR, SSG, ISR, SWR | SSR, SSG, Hydration |
 | Type Safety | Good | Excellent (RSC) | Good (defineProps) | Good | Excellent (DI, guards) |

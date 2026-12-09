@@ -1,6 +1,6 @@
 # Performance and Profiling
 
-Scope: measuring before optimizing, pprof profiles, execution traces, escape analysis, allocation reduction, GC tuning, `sync.Pool`, and benchmark discipline for Go 1.22-1.26.
+Scope: measuring before optimizing, pprof profiles, execution traces, escape analysis, allocation reduction, GC tuning, `sync.Pool`, and benchmark discipline for Go 1.25-1.27.
 
 ## Method
 

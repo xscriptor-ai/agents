@@ -162,7 +162,7 @@ Anti-patterns:
 class OrderRepositoryTest {
     @Container
     @ServiceConnection
-    static PostgreSQLContainer<?> db = new PostgreSQLContainer<>("postgres:17-alpine");
+    static PostgreSQLContainer<?> db = new PostgreSQLContainer<>("postgres:18-alpine");
 
     @Test
     void findsByStatus() { /* ... */ }

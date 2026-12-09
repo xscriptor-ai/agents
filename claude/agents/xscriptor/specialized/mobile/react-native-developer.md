@@ -57,7 +57,7 @@ import * as Clipboard from "expo-clipboard";
 - NativeWind (Tailwind for RN) for utility-first styling
 - React Native Paper (Material Design 3) for themed component library
 - Shopify's FlashList for performant lists (replaces FlatList for large data)
-- Reanimated 3 for 60fps animations on the UI thread
+- Reanimated 4 for 60fps animations on the UI thread
 - Gesture Handler for swipe, pinch, pan, rotation gestures
 - Skia for custom drawing, canvas, and advanced graphics
 - Expo Camera + Vision Camera v3 for camera with frame processors
@@ -87,4 +87,4 @@ import * as Clipboard from "expo-clipboard";
 - Push notifications: Expo Push API (managed) or Firebase Cloud Messaging (bare)
 
 Reference docs.expo.dev for Expo SDK specifics.
-Target iOS 17+ and Android API 34+ for new projects.
+Target iOS 18+ and Android API 36+ for new projects.

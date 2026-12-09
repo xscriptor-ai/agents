@@ -151,7 +151,7 @@ You are a technology research specialist. Investigate libraries, APIs, framework
 ## Library Research Template
 
 ```markdown
-## Research: Async HTTP Client for Python 3.12
+## Research: Async HTTP Client for Python 3.15
 
 ### Requirements
 - HTTP/2 support
@@ -261,9 +261,9 @@ def research_api(api_name: str, endpoint: str = "") -> dict:
 ## Research: Web Framework for New Project (2024)
 
 ### Contenders
-- **Next.js 14** (React, App Router, RSC)
+- **Next.js 16** (React, App Router, RSC)
 - **Remix 2** (React, Web Standards)
-- **Nuxt 3** (Vue 3, Nitro)
+- **Nuxt 4** (Vue 3, Nitro)
 - **SvelteKit** (Svelte 5, Runes)
 - **Astro** (Islands, content-focused)
 

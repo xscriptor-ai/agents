@@ -35,7 +35,7 @@ Scope: profiling tools, allocation and CPU optimization, rayon, SIMD basics, cry
 - Write into buffers with `std::fmt::Write` (`write!(&mut String, ...)`) instead of `format!` when the destination is reused.
 - Avoid `collect()` in hot paths; chain iterators or use `fold`/`for_each` with preallocated output.
 - `boxed` trait objects allocate; hoist to setup, or use enums for a fixed set of variants.
-- Arena allocation (`bumpalo`) for batch processing with a single lifetime; reset the arena per batch.
+- Arena allocation (`bumpalo`) for batch processing with a single lifetime; reset the arena per batch. The `Allocator` API is stable in `core` (1.100+): `Vec::new_in(alloc)`/`Box::new_in` allow arena-backed collections without `nightly`; keep the arena's lifetime and the collections aligned.
 - Global allocator choice: `jemalloc`/`tikv-jemallocator` or `mimalloc` can help multi-threaded alloc-heavy workloads; measure RSS and latency — they are not automatic wins, especially for short-lived processes.
 - `Vec::shrink_to_fit`/`into_boxed_slice` after final growth when memory is tight.
 - Beware hidden allocations: `format!` in `Display` impls, `to_string()` in logs, `Path::to_path_buf`, and closures capturing owned `String`s.
@@ -65,32 +65,15 @@ write!(out, "{prefix}:{input}")?;
 - Use `#[repr(C)]`/`#[repr(align(N))]` only with a concrete reason (ABI, cache-line separation for atomics).
 - `parking_lot` locks are faster than `std` and have no poisoning; measure contention before switching.
 
-## Rayon and Data Parallelism
+## Parallelism and SIMD
 
-- `rayon` provides work-stealing `par_iter`, `join`, and `scope`; use it for CPU-bound data processing, not for I/O.
-- `data.par_iter().map(f).collect::<Vec<_>>()` preserves order; `for_each`/`reduce` for unordered.
-- Custom tasks: `rayon::join(|| a(), || b())` for divide-and-conquer; `scope` for borrowing local data.
-- Do not block worker threads on I/O or locks; rayon's pool is sized to CPUs. Blocking a rayon thread stalls the whole pool.
-- Nested parallelism with tokio: never call rayon inside async on every item; either `spawn_blocking` a rayon batch, or use `tokio::task::spawn_blocking` per batch, or bridge with `pollster`/`block_in_place` deliberately.
-- Global pool configuration: `rayon::ThreadPoolBuilder::new().num_threads(n)`; build a dedicated pool when the library must not hijack the global one.
-- False sharing: pad per-thread accumulators (`CachePadded` from crossbeam) for high-contention counters.
-- Determinism: reduce with an associative operation; avoid floating-point nondeterminism when a stable result is required.
+CPU parallelism (rayon, scoped threads, atomics/ordering, false sharing, NUMA, async bridging, SIMD, benchmarking) now has a dedicated pack. Load `skill rust-parallelism` (`references/01-threads-and-rayon.md`, `02-async-simd-and-tuning.md`) for the full decision tables, code and pitfalls. Summary:
 
-```rust
-use rayon::prelude::*;
-let sum: u64 = data.par_chunks(4096).map(|c| c.iter().map(|&x| x as u64).sum::<u64>()).sum();
-```
-
-## SIMD Basics
-
-- Start with autovectorization: contiguous slices, simple loops, no data-dependent branches per element, and `-C target-feature` or `target-cpu` where safe.
-- `std::simd` (portable SIMD) remains nightly-only in practice; do not put it in a stable crate without a gate. Verify upstream.
-- Stable options: `std::arch` intrinsics behind `#[target_feature(enable = "avx2")] unsafe fn`, plus runtime detection with `is_x86_feature_detected!`/`is_aarch64_feature_detected!`.
-- Cross-platform wrappers: `wide` (portable SIMD types) and `multiversion` (compiles feature-specialized versions and dispatches at runtime).
-- Keep SIMD kernels isolated in a module with scalar fallbacks, tests comparing scalar vs SIMD outputs, and Miri-friendly scalar paths (Miri does not support many intrinsics).
-- Alignment: unaligned loads (`loadu`) are fine on modern x86 but cost on some ARM; align when easy.
-- Crypto and compression libraries already ship tuned SIMD; use them rather than hand-rolling.
-- Measure with `perf stat` (IPC, cache misses) and check that vectorization actually happened (`cargo asm`, `llvm-mca`).
+- CPU-bound only: measure the serial baseline first and estimate the Amdahl ceiling.
+- `rayon` (`par_iter`/`par_chunks`/`join`) for data parallelism; `thread::scope` for coarse borrowing tasks.
+- One pool sized to physical cores or the cgroup quota; never block a rayon worker on I/O or locks.
+- Bridge async with a bounded batch + `spawn_blocking`, not per-item rayon.
+- SIMD behind runtime feature detection with a tested scalar fallback; benchmark against scalar.
 
 ## Crypto and Secrets
 

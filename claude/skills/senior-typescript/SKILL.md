@@ -1,14 +1,14 @@
 ---
 name: senior-typescript
-description: 'TypeScript reference pack (TS 5.9 through 7.x era) covering the type
-  system, modules and build strategy, React, major frameworks, runtimes, Node backends,
-  testing, quality tooling, security, and the 2026 ecosystem state. Use when writing,
-  reviewing, refactoring, debugging, or migrating non-trivial TypeScript: advanced
-  types and declaration files, ESM/CJS interop and dual publishing, React server components
-  and hooks, Next/Vue/Svelte/Angular choices, runtime selection across Node/Bun/Deno/edge,
-  Fastify/Hono/NestJS services, Vitest/Playwright strategy, strict tsconfig and lint
-  hardening, or supply-chain and web security. Depth lives in references/, one topic
-  per file.'
+description: 'TypeScript reference pack (TS 7.x era: 7.0 stable, 7.1 RC, 6.0 bridge)
+  covering the type system, modules and build strategy, React, major frameworks, runtimes,
+  Node backends, testing, quality tooling, security, and the 2026 ecosystem state.
+  Use when writing, reviewing, refactoring, debugging, or migrating non-trivial TypeScript:
+  advanced types and declaration files, ESM/CJS interop and dual publishing, React
+  server components and hooks, Next/Vue/Svelte/Angular choices, runtime selection
+  across Node/Bun/Deno/edge, Fastify/Hono/NestJS services, Vitest/Playwright strategy,
+  strict tsconfig and lint hardening, or supply-chain and web security. Depth lives
+  in references/, one topic per file.'
 ---
 
 # TypeScript
@@ -17,7 +17,7 @@ TypeScript is the default typed layer of the JavaScript ecosystem: browsers, Nod
 
 This pack is an entrypoint plus ten deep references. Read the core rules first; they encode defaults that rarely deserve debate. Then load only the references the task needs. Each reference starts with a one-line scope and carries version floors, decision tables, runnable snippets, anti-patterns, and checklists.
 
-Content targets the stable ecosystem of 2026: TypeScript 5.x with the native 7.x line arriving, Node.js 22/24 LTS, Bun 1.2+, Deno 2.x, React 19+, Vue 3.5+, Svelte 5, Angular 20-era signals, and the current toolchain (Vite/Rolldown, Vitest, Playwright, ESLint 9 flat config, Biome 2, pnpm). Versions move monthly: treat stated numbers as floors and verify upstream before quoting them in deliverables.
+Content targets the stable ecosystem of 2026: TypeScript 7.0 stable (7.1 RC, 6.0 bridge with the JS API), Node.js 26 LTS (24/22 maintenance), Bun 1.4+, Deno 2.9+, React 19.3+, Vue 3.5+, Svelte 5, Angular 22 signals, and the current toolchain (Vite/Rolldown, Vitest, Playwright, ESLint 9 flat config, Biome 2, pnpm). Versions move monthly: treat stated numbers as floors and verify upstream before quoting them in deliverables.
 
 ## Non-negotiable core rules
 
@@ -69,7 +69,7 @@ Content targets the stable ecosystem of 2026: TypeScript 5.x with the native 7.x
 
 | Need | Default | Alternative |
 | --- | --- | --- |
-| General backend / LTS | Node.js 24 LTS | Node 22 LTS |
+| General backend / LTS | Node.js 26 LTS | Node 24 maintenance |
 | Max dev speed, single binary | Bun 1.2+ | Node + swc |
 | Permissions, built-in tooling | Deno 2 | Node |
 | Global low-latency edge | Cloudflare Workers | Deno Deploy, Vercel Edge |

@@ -46,6 +46,7 @@ Rule: if the trait conceptually has exactly one output per implementor, use an a
 - Prefer generics in hot paths and library APIs; prefer `dyn` at process boundaries (plugins, heterogeneous lists, avoiding combinatorial explosion).
 - `impl Trait` in argument position is sugar for a generic parameter; in return position it hides a concrete (possibly unnameable) type.
 - RPITIT (`-> impl Trait` in trait methods) is stable on modern Rust (1.75+, verify upstream). It makes traits non-object-safe unless `dyn` support is designed.
+- Trait upcasting (`&dyn Sub` -> `&dyn Super`) is stable since 1.86; it works for `&`, `&mut`, `Box<dyn Sub>`, and raw `*const`/`*mut` trait pointers, so supertrait access no longer needs helper methods.
 - Boxed trait objects allocate: `Box<dyn Error + Send + Sync>` costs one allocation. Accept it at boundaries, avoid in tight loops.
 
 ```rust
@@ -158,6 +159,7 @@ impl TryFrom<&str> for Port { type Error = PortError; fn try_from(s: &str) -> Re
 - `Error::source()` exposes the causal chain; `anyhow` and tracing walk it. Provide `source` via `#[from]`/`#[source]` attributes.
 - `Box<dyn std::error::Error + Send + Sync + 'static>` is the universal erased error; use it at API boundaries, not internally.
 - Never implement `Error` for a type whose `Display` is empty or whose message duplicates the source without context.
+- When a trait or signature requires a `Result` but the operation cannot fail, `Result<T, !>` is now expressive: `!` is stable and `Infallible` is its alias (1.100+).
 
 ```rust
 #[derive(Debug, thiserror::Error)]

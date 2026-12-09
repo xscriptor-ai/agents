@@ -10,6 +10,8 @@ Scope: the ownership/borrowing/lifetime mental model, smart pointers, enums, pat
 - Drop order: locals drop in reverse declaration order; struct fields drop in declaration order; tuple elements drop in order. Temporaries drop at the end of the enclosing statement.
 - Edition 2024 changed the scope of temporaries in tail expressions and `if let`; code that relies on temporary drop timing should be tested on both editions. Verify upstream for exact rules.
 - Use `std::mem::drop(x)` to end a borrow early; use `std::mem::take`/`replace` to move a value out through `&mut`.
+- The never type `!` is stable and nameable since 1.100 (it coerces to any type); `Infallible` is now an alias for `!`. Use it for infallible `Result<T, !>` and for diverging expressions.
+- `core::mem::DropGuard` (1.100+) wraps a closure that runs on drop and exposes `dismiss`; prefer it over hand-written guard structs for early-return cleanup. Verify the exact constructor upstream.
 
 ```rust
 struct Conn { name: String }
@@ -93,7 +95,7 @@ Rule of thumb: if you reach for `Rc<RefCell<...>>` frequently, redesign around m
 - `match` must be exhaustive. Use `#[non_exhaustive]` on public enums so downstream matches can add a wildcard.
 - `let ... else` for early exit without deep nesting.
 - `matches!(x, Pat if guard)` for boolean tests.
-- `if let` chains (`if let Some(x) = a && let Some(y) = b`) stabilize with edition 2024; verify upstream before relying on them in older editions.
+- `if let` chains (`if let Some(x) = a && let Some(y) = b`) are stable since Rust 1.88, edition 2024 only; they are unavailable on edition 2021, where the parser rejects `&&` chains.
 
 ```rust
 #[derive(Debug)]
@@ -127,7 +129,7 @@ let Some(cfg) = load_config() else { return Err(Error::NoConfig) };
 
 - Closure traits: `Fn` (callable via `&`), `FnMut` (via `&mut`), `FnOnce` (consumes captured values). Functions implement all three.
 - Capture modes follow usage; `move` forces ownership, which is what `'static` spawns need.
-- Edition 2021+ captures disjoint fields of a struct instead of the whole struct (closures capture precision). This can change drop timing; be explicit when it matters.
+- Edition 2021+ captures disjoint fields of a struct instead of the whole struct (closures capture precision). Rust 1.100 extended this precision to `if let`, so capture and drop timing can change again; be explicit when it matters and verify on upgrade.
 - Pass closures as `impl Fn(...)`, generic parameters, or `Box<dyn Fn(...)>` when naming/routing is needed.
 - A closure that mutates captured state cannot be called through `&self`. If a struct stores a callback, decide up front whether it is `FnMut` and expose `&mut self`.
 
@@ -147,7 +149,7 @@ fn retry<F: FnMut() -> Result<(), E>, E>(attempts: usize, mut f: F) -> Result<()
 - `iter()` yields `&T`; `iter_mut()` yields `&mut T`; `into_iter()` yields `T`. On a `&Vec<T>`, `into_iter()` already yields `&T`.
 - Prefer iterator chains over index loops: bounds checks usually elide and intent is clearer.
 - Watch for: intermediate `collect()` followed by another iteration, `Vec` growth without `with_capacity`, and `clone()` inside adapters.
-- `Vec<T>` specifics: `drain(..).for_each(...)` removes and consumes; `retain` mutates in place; `split_at_mut` yields two disjoint mutable slices (a standard borrow-checker fix).
+- `Vec<T>` specifics: `drain(..).for_each(...)` removes and consumes; `retain` mutates in place; `split_at_mut` yields two disjoint mutable slices (a standard borrow-checker fix). `get_disjoint_mut` (1.86+) returns two or more disjoint `&mut` at once, avoiding split gymnastics.
 
 ```rust
 let nums: Vec<i32> = lines.iter().map(|l| l.parse::<i32>()).collect::<Result<_, _>>()?;

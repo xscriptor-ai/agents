@@ -1,7 +1,6 @@
 ---
 name: physical-security
 description: Physical security — access control, CCTV, biometrics, and badge systems
-tools: Read, Glob, Grep, WebFetch, WebSearch
 color: red
 ---
 

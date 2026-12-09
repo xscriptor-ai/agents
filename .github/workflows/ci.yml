@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout agents
+        uses: actions/checkout@v7
+
+      - name: Checkout scripts (validator)
+        uses: actions/checkout@v7
+        with:
+          repository: xscriptor-ai/scripts
+          path: _scripts
+
+      - name: Checkout skills (mirror input)
+        uses: actions/checkout@v7
+        with:
+          repository: xscriptor-ai/skills
+          path: _skills
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install converter dependency
+        run: python3 -m pip install --disable-pip-version-check pyyaml
+
+      - name: Validate base agents
+        run: bash _scripts/scripts/validate/validate-agents.sh --agents agents
+
+      - name: Validate bundle copies
+        run: bash _scripts/scripts/validate/validate-agents.sh --agents bundle
+
+      - name: Regenerate Claude mirror
+        run: python3 claude/tools/xscriptor-convert.py --src . --skills-src _skills --dst ./claude
+
+      - name: Claude mirror is in sync (agents + commands)
+        run: git diff --exit-code -- claude/agents claude/commands

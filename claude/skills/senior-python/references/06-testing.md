@@ -142,7 +142,7 @@ from testcontainers.postgres import PostgresContainer
 
 @pytest.fixture(scope="session")
 def postgres() -> PostgresContainer:
-    with PostgresContainer("postgres:17-alpine") as pg:
+    with PostgresContainer("postgres:18-alpine") as pg:
         yield pg
 ```
 

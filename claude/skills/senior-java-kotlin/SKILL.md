@@ -1,16 +1,16 @@
 ---
 name: senior-java-kotlin
-description: JVM reference pack for Java 21-25, Kotlin 2.x with K2, Spring Boot 3.5+/4.x,
-  persistence, JVM performance, Gradle/Maven, testing, Android/Compose, observability,
-  security, and migrations. Use when writing, reviewing, tuning, or modernizing Java
-  or Kotlin services and libraries; when choosing JVM frameworks, build tooling, concurrency
-  model, or GC strategy; when diagnosing JVM production incidents; or when planning
-  Java, Kotlin, Spring Boot, or Android upgrades.
+description: JVM reference pack for Java 21-27 (LTS 25), Kotlin 2.x with K2, Spring
+  Boot 4.0+/4.2, persistence, JVM performance, Gradle/Maven, testing, Android/Compose,
+  observability, security, and migrations. Use when writing, reviewing, tuning, or
+  modernizing Java or Kotlin services and libraries; when choosing JVM frameworks,
+  build tooling, concurrency model, or GC strategy; when diagnosing JVM production
+  incidents; or when planning Java, Kotlin, Spring Boot, or Android upgrades.
 ---
 
 # Java / Kotlin
 
-Production reference for JVM work: Java 21-25 language features and runtime, Kotlin 2.x with the K2 compiler, Spring Boot, persistence, performance, build tooling, testing, Android, observability/security, and migration paths. Content targets the state of the ecosystem in 2026. The LTS floor is Java 21; Java 25 is the current LTS line; feature releases ship every six months, so verify the current release upstream before pinning.
+Production reference for JVM work: Java 21-27 language features and runtime, Kotlin 2.x with the K2 compiler, Spring Boot, persistence, performance, build tooling, testing, Android, observability/security, and migration paths. Content targets the state of the ecosystem in 2026. The LTS floor is Java 21; Java 25 is the current LTS line and Java 27 the latest feature release; feature releases ship every six months, so verify the current release upstream before pinning.
 
 ## Version floors
 
@@ -89,9 +89,9 @@ Production reference for JVM work: Java 21-25 language features and runtime, Kot
 
 | File | Scope | Load when |
 | --- | --- | --- |
-| [`references/01-java-core.md`](references/01-java-core.md) | Java 21-25: records, sealed types, pattern matching, virtual threads, structured concurrency, scoped values, sequenced collections, deprecations and removals | Writing or reviewing modern Java; deciding on preview features; planning Java upgrades |
+| [`references/01-java-core.md`](references/01-java-core.md) | Java 21-27: records, sealed types, pattern matching, virtual threads, structured concurrency, scoped values, sequenced collections, deprecations and removals | Writing or reviewing modern Java; deciding on preview features; planning Java upgrades |
 | [`references/02-kotlin-core.md`](references/02-kotlin-core.md) | Kotlin 2.x/K2: null safety, data/sealed classes, extensions, scope functions, coroutines, Flow, channels, multiplatform | Writing Kotlin; designing coroutine-based async; mixed Java/Kotlin codebases |
-| [`references/03-spring-boot.md`](references/03-spring-boot.md) | Spring Boot 3.5+/4.x: DI, configuration, MVC vs WebFlux, validation, error handling, security, actuators, AOT/native | Building or reviewing Spring services; choosing web stack or upgrading Boot |
+| [`references/03-spring-boot.md`](references/03-spring-boot.md) | Spring Boot 4.0+/4.2: DI, configuration, MVC vs WebFlux, validation, error handling, security, actuators, AOT/native | Building or reviewing Spring services; choosing web stack or upgrading Boot |
 | [`references/04-persistence.md`](references/04-persistence.md) | JPA/Hibernate, jOOQ, transactions, N+1 and fetch strategies, Flyway/Liquibase, pooling, caching | Modeling data access; fixing lazy-loading or transaction bugs; choosing an ORM vs SQL layer |
 | [`references/05-jvm-performance.md`](references/05-jvm-performance.md) | JIT, GC selection (G1, generational ZGC, Shenandoah), JFR, heap sizing, thread vs virtual-thread scaling, profiling | Tuning production JVM; diagnosing latency, memory, or CPU incidents |
 | [`references/06-build-tooling.md`](references/06-build-tooling.md) | Gradle Kotlin DSL, version catalogs, toolchains, Maven comparison, multi-module builds, locking, CI | Setting up or repairing builds; migrating Maven builds; speeding up CI |

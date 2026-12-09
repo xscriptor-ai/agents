@@ -150,7 +150,9 @@ repo/
 
 ```toml
 [workspace]
-members = ["crates/*"]; resolver = "2"
+members = ["crates/*"]; resolver = "3"
+[workspace.package]
+edition = "2024"; rust-version = "1.85"
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
@@ -188,6 +190,8 @@ async fn main() -> anyhow::Result<()> {
 
 ## Web Frameworks
 
+Current lines (verify upstream): axum 0.8.x (0.9 imminent), actix-web 4.x, rocket 0.5.x. axum 0.8 uses `/{id}` path syntax and needs no `async_trait`.
+
 | Aspect     | Axum               | Actix Web         | Rocket           |
 |------------|--------------------|-------------------|------------------|
 | Middleware | Tower layers       | Middleware trait  | Fairings         |
@@ -218,6 +222,8 @@ fn app(pool: DbPool) -> Router {
 | sqlx   | Yes   | Query builder | Yes (macro)| Built-in  |
 | Diesel | Yes   | Full ORM    | Yes (schema!) | Built-in|
 | SeaORM | Yes   | Active Record| Via CLI    | sea-orm-cli|
+
+Current lines (verify upstream): sqlx 0.9 (transact-rs org; separate `runtime-*` and `tls-*` features), diesel 2.4 + diesel-async 0.9, sea-orm 2.0.
 
 **Recommend**: sqlx. Diesel for complex relational queries.
 
@@ -262,14 +268,14 @@ impl IntoResponse for AppError {
 }
 ```
 
-Use `anyhow` in binaries, `thiserror` in libraries. Never panic in library code.
+Use `anyhow` in binaries, `thiserror` in libraries. Never panic in library code. For infallible signatures, `Result<T, !>` is available since 1.100 (`Infallible` is now an alias for `!`).
 
 ## Unsafe Guidelines
 
 1. Wrap in safe `unsafe fn` with `// SAFETY:` comment
 2. Check: pointer alignment, provenance (Stacked Borrows), aliasing, lifetime
 3. Prefer `NonNull<T>`, `MaybeUninit<T>`, `UnsafeCell<T>` over raw pointers
-4. Test with MIRI (`cargo +nightly miri test`) and `loom` for concurrency
+4. Test with MIRI (`cargo +nightly miri test`; default Stacked Borrows, `-Zmiri-tree-borrows` for Tree Borrows) and `loom` for concurrency
 5. Use `#[repr(C)]` + layout assertions at FFI boundaries
 6. Never accept `&` + `&mut` to overlapping memory
 
@@ -283,7 +289,8 @@ pub unsafe fn ref_from_raw<'a, T>(ptr: *const T) -> &'a T { &*ptr }
 ```rust
 #[repr(C)]
 pub struct foreign_t { x: i32, y: f64 }
-extern "C" {
+// Edition 2024 requires `unsafe extern`; the block is unsafe to call.
+unsafe extern "C" {
     fn foreign_func(i: i32) -> *mut foreign_t;
     fn foreign_free(p: *mut foreign_t);
 }
@@ -295,7 +302,7 @@ impl Drop for foreign_t {
 }
 ```
 
-Export to C: `#[no_mangle] pub extern "C" fn` with `#![no_main]` + `#[panic_handler]` for no_std. Wasm: `wasm-bindgen` / `wasm-pack`. Node native: `napi-rs`.
+Export to C: `#[unsafe(no_mangle)] pub extern "C" fn` (edition 2024; bare `#[no_mangle]` is a lint) with `#![no_main]` + `#[panic_handler]` for no_std. Wasm: `wasm-bindgen` / `wasm-pack`. Node native: `napi-rs`.
 
 ## Embedded (no_std)
 
@@ -326,7 +333,7 @@ fn main() -> ! {
 | HAL   | `stm32f4xx-hal`     | Safer peripheral APIs |
 | BSP   | `nucleo-f4xx`       | Board helpers         |
 
-Key crates: `embedded-hal` (traits), `embedded-alloc` (heap), `defmt` (SWO/ITM log), `probe-rs` (flash/debug), `critical-section` (interrupt safety).
+Key crates: `embedded-hal` 1.0 (traits), `embedded-alloc` (heap), `defmt` 1.x (SWO/ITM log), `probe-rs` 0.3x (flash/debug), `critical-section` (interrupt safety); async firmware uses `embassy-executor` 0.10 / `embassy-time` 0.5.
 
 ```bash
 probe-rs run --chip STM32F407VGTx target/thumbv7em-none-eabihf/release/firmware
@@ -342,7 +349,7 @@ cargo-embed
 | `proptest`  | Property-based fuzzing       |
 | `criterion` | Benchmarks                   |
 | `miri`      | UB detection                 |
-| `tarpaulin` | Coverage                     |
+| `cargo-llvm-cov` | Coverage (source-based; `tarpaulin` is legacy) |
 
 ```rust
 use proptest::prelude::*;
@@ -378,7 +385,7 @@ fn main() { fmt::init(); }
 ## Build
 
 ```dockerfile
-FROM rust:1.85-slim AS chef
+FROM rust:1.100-slim AS chef
 RUN cargo install cargo-chef; WORKDIR /app; COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
 FROM chef AS builder
@@ -392,7 +399,7 @@ CMD ["api"]
 ```bash
 # Release
 cargo fmt --check && cargo clippy -- -D warnings
-cargo nextest run && cargo audit && cargo deny check licenses
+cargo nextest run && cargo audit && cargo deny check licenses && cargo semver-checks check-release
 # Cross
 rustup target add aarch64-unknown-linux-gnu && cargo build --release --target aarch64-unknown-linux-gnu
 ```
@@ -400,7 +407,14 @@ rustup target add aarch64-unknown-linux-gnu && cargo build --release --target aa
 ## Delegation
 
 - Scaffolding / workspace / CI: `rust-developer`
-- Embedded (no_std, PAC, HAL, probe-rs): `embedded-rust-developer`
+- Host/container telemetry with `sinf`/`sysinfo`: `rust-sinf-specialist`
+- Async HTTP/gRPC services (tokio/axum/tonic/sqlx): `rust-async-web-developer`
+- Tracing/OTel/metrics instrumentation: `rust-observability-engineer`
+- CLIs and TUIs (clap/ratatui): `rust-cli-tui-developer`
+- CPU parallelism (rayon/threads/atomics/SIMD): `rust-parallelism-engineer`
+- Data pipelines and analytics (serde/Arrow/Parquet/Polars/DataFusion): `rust-data-engineer`
+- TLS, crypto, secrets, JWT/OIDC: `rust-crypto-engineer`
+- Embedded async firmware (embassy/embedded-hal/RTIC): `rust-embassy-developer`
 - FFI / wasm-pack / napi-rs: `rust-developer`
 - Unsafe audit / soundness: `rust-developer`
 
@@ -412,3 +426,5 @@ rustup target add aarch64-unknown-linux-gnu && cargo build --release --target aa
 - Pin dependency versions in binaries; `[workspace.dependencies]` for alignment
 - Prefer `tracing` over `log`; structured logs to stdout
 - Keep no_std crates truly no_std; `extern crate alloc` if heap needed
+- Target edition 2024 and let-chains (1.88+); prefer trait upcasting (1.86+) and the never type `!` (1.100) over workarounds
+- Use `core::mem::DropGuard` (1.100) for cleanup and enable `[registry] global-min-publish-age` / `[workspace.lints.cargo] unused_dependencies`
