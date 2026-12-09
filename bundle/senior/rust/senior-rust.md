@@ -415,6 +415,7 @@ rustup target add aarch64-unknown-linux-gnu && cargo build --release --target aa
 - Async HTTP/gRPC services (tokio/axum/tonic/sqlx): `rust-async-web-developer`
 - Tracing/OTel/metrics instrumentation: `rust-observability-engineer`
 - CLIs and TUIs (clap/ratatui): `rust-cli-tui-developer`
+- CPU parallelism (rayon/threads/atomics/SIMD): `rust-parallelism-engineer`
 - Data pipelines and analytics (serde/Arrow/Parquet/Polars/DataFusion): `rust-data-engineer`
 - TLS, crypto, secrets, JWT/OIDC: `rust-crypto-engineer`
 - Embedded async firmware (embassy/embedded-hal/RTIC): `rust-embassy-developer`

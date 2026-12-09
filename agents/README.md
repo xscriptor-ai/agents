@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>188 agents</strong> across <strong>27 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>189 agents</strong> across <strong>27 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -549,7 +549,7 @@ cp agents/general/*.md ~/.config/opencode/agents/
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a><br>
 Agents: <code>agents/</code> | Skills: <code>skills/</code> | Scripts: <code>scripts/</code></p>
 
-<p>All 188 agents (plus 24 senior agents and 30 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
+<p>All 189 agents (plus 24 senior agents and 31 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
 
 <h3>Option 1: npx (No Install)</h3>
 
@@ -570,7 +570,7 @@ npx @xscriptor/ai-agents --anthropic
 # To project
 npx @xscriptor/ai-agents --project</code></pre>
 
-<h3>All 188 Specialized Agents by Group</h3>
+<h3>All 189 Specialized Agents by Group</h3>
 
 <ul>
   <li>  <strong>General</strong> (21): code-reviewer, security-auditor, docs-writer, api-docs, refactor-agent, db-migrator, test-writer, dependency-auditor, performance-analyzer, pr-manager, release-manager, agent-creator, security-researcher, tech-researcher, research-lead, scientific-researcher, literary-researcher, cultural-researcher, psychology-researcher, trends-researcher, mega-researcher</li>

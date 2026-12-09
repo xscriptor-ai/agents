@@ -46,7 +46,7 @@ SENIOR_SKILL_NAMES = {
     "mobile", "monorepo", "observability", "performance", "python", "rust",
     "secure-coding", "security", "systems", "testing", "typescript", "web",
     "rust-async-web", "rust-cli-tui", "rust-crypto", "rust-data",
-    "rust-embedded", "rust-observability", "rust-system-info",
+    "rust-embedded", "rust-observability", "rust-parallelism", "rust-system-info",
 }
 
 

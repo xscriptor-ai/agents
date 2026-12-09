@@ -102,6 +102,7 @@ df.show().await?;
 
 - SQL + DataFrame API over Arrow; extensible with custom table providers, UDFs, and optimizers.
 - `SessionContext` (or `SessionState`) holds config: batch size, target partitions, memory pool, parallelism.
+- DataFusion/Polars own their thread pools; do not wrap them in an outer rayon pool. For hand-written per-row kernels, load `skill rust-parallelism`.
 - Plans go through logical -> optimized -> physical; `df.explain(false, false)` to inspect.
 - Pushdown works for Parquet/CSV scans when filters are expressible; verify with explain.
 - Good for SQL-over-files, federated queries, and building a query layer without a warehouse.

@@ -89,7 +89,7 @@ Reference pack for senior Rust work: language core, type system, async, errors, 
 | `./references/07-embedded.md` | `no_std`, embedded-hal, embassy async, defmt/probe-rs, memory budgets, target config | Firmware, HAL drivers, bare-metal targets, embedded CI and debugging |
 | `./references/08-testing.md` | Unit/integration/doc tests, proptest, criterion, cargo-nextest, Miri, loom, snapshots, fuzzing, coverage, mocks | Adding test infrastructure, flaky/racy bugs, unsafe test strategy, benchmark setup |
 | `./references/09-tooling-build.md` | Workspaces, feature flags/unification, profiles, task runners, rustfmt/clippy, cross-compilation, MSRV, release and supply chain | Setting up or fixing builds, features, CI, cross targets, publishing, dependency policy |
-| `./references/10-performance-security-observability.md` | Profiling, allocation reduction, rayon, SIMD, crypto/secrets, tracing, metrics | Optimizing hot paths, memory/latency budgets, adding instrumentation or hardening |
+| `./references/10-performance-security-observability.md` | Profiling, allocation reduction, crypto/secrets, tracing, metrics (parallelism/SIMD pointer) | Optimizing hot paths, memory/latency budgets, adding instrumentation or hardening |
 
 ## Load Order
 

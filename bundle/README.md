@@ -52,6 +52,7 @@ mirror references `senior-go`, `senior-python`, etc.
 | `languages/rust-sinf-specialist` | `rust-system-info` |
 | `languages/rust-async-web-developer` | `rust-async-web` |
 | `languages/rust-observability-engineer` | `rust-observability` |
+| `languages/rust-parallelism-engineer` | `rust-parallelism` |
 | `languages/rust-cli-tui-developer` | `rust-cli-tui` |
 | `languages/rust-data-engineer` | `rust-data` |
 | `languages/rust-crypto-engineer` | `rust-crypto` |
@@ -105,7 +106,7 @@ mirror references `senior-go`, `senior-python`, etc.
 | `python` | `python` |
 | `data-ml/senior-data-platform` | `python`, `observability`, `deployment` |
 
-166 agents total.
+167 agents total.
 
 ## Currency fixes applied (79 replacements)
 

@@ -51,6 +51,8 @@ Reference pack for production Rust network services: Tokio runtime, axum and ton
 | HTTP/gRPC service | `#[tokio::main]` multi-thread |
 | CLI/tooling | current-thread + `block_on` |
 | Mixed CPU bursts | multi-thread + `spawn_blocking` for the bursts |
+
+The CPU-parallel side (rayon, atomics/memory ordering, SIMD, benchmarking) is covered by `skill senior-rust-parallelism; this pack covers the async/runtime seam.
 | Strict latency | dedicated runtime per core class; avoid one giant pool |
 
 ### Middleware Order (outer -> inner)

@@ -14,7 +14,7 @@ Reference pack for reading host and container state from Rust: `sinf` (the moder
 
 ## Baseline (2026)
 
-- **`sinf` 0.1.x** is the recommended crate for new code: typed snapshots, `#![forbid(unsafe_code)]`, MSRV 1.95, feature-gated domains. Verify the exact current patch on docs.rs before pinning; the 0.1 minor is still stabilizing as of late 2026.
+- **`sinf` 0.1.x** is the recommended crate for new code: typed snapshots, `#![forbid(unsafe_code)]`, MSRV 1.95, **GPL-3.0-or-later** (check compatibility before adopting), feature-gated domains. Verify the exact current patch on docs.rs before pinning; the 0.1 minor is still stabilizing as of late 2026.
 - **`sysinfo` 0.40.x** remains the widest-deployed option and is still fine for existing code; the 0.30+ refresh API was a breaking redesign, so never copy pre-0.30 snippets.
 - `procfs` (Linux only) is for things `sinf`/`sysinfo` deliberately do not expose (raw `/proc` files, per-cgroup stats, specific kernel interfaces).
 - Version ranges here are floors or "verify upstream"; do not treat any patch number as permanent.
