@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>200 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>207 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -266,6 +266,13 @@ cp agents/general/*.md ~/.config/opencode/agents/
     <tr><td>Rust Macros</td><td><code>rust/rust-macros.md</code></td><td>Declarative and proc macros, syn/quote, hygiene, diagnostics, trybuild</td></tr>
     <tr><td>Rust Migration</td><td><code>rust/rust-migration.md</code></td><td>Edition 2021-&gt;2024, MSRV, never type 1.100, v0 mangling, Cargo 1.100 changes</td></tr>
     <tr><td>Rust Performance</td><td><code>rust/rust-performance.md</code></td><td>Profiling, PGO/AutoFDO, allocators, rayon, SIMD, benchmarks</td></tr>
+    <tr><td>Rust Refactor API</td><td><code>rust/rust-refactor-api.md</code></td><td>Semver-safe API evolution: public-API diff, non_exhaustive/sealed traits, expand-contract, builders, MSRV</td></tr>
+    <tr><td>Rust Refactor Architecture</td><td><code>rust/rust-refactor-architecture.md</code></td><td>Workspace/crate/module boundaries, dependency direction, visibility/facades, acyclic graph enforcement</td></tr>
+    <tr><td>Rust Refactor Migration</td><td><code>rust/rust-refactor-migration.md</code></td><td>Incremental refactors: characterization tests, strangler, module/crate extraction, rollback</td></tr>
+    <tr><td>Rust Refactor Multiplatform</td><td><code>rust/rust-refactor-multiplatform.md</code></td><td>Target matrix, cfg discipline, platform crates, WASM/mobile/FFI, target CI</td></tr>
+    <tr><td>Rust Refactor Scalability</td><td><code>rust/rust-refactor-scalability.md</code></td><td>Ports/adapters, extension points, registries, config/error taxonomy, concurrency seams</td></tr>
+    <tr><td>Rust Refactor TLS</td><td><code>rust/rust-refactor-tls.md</code></td><td>rustls 0.23.48 stack: provider/trust policy, platform verifier, mTLS, ALPN/ECH, QUIC, rotation</td></tr>
+    <tr><td>Rust Refactor Verification</td><td><code>rust/rust-refactor-verification.md</code></td><td>Gate matrix: feature/target matrices, semver-checks, Miri/loom, benchmarks, supply chain</td></tr>
     <tr><td>Rust Reviewer</td><td><code>rust/rust-reviewer.md</code></td><td>Senior code review: ownership, APIs, async, unsafe, performance, security, tests</td></tr>
     <tr><td>Rust Security</td><td><code>rust/rust-security.md</code></td><td>Secure coding, unsafe audit, crypto/TLS/post-quantum, secrets, supply chain/SBOM</td></tr>
     <tr><td>Rust Testing</td><td><code>rust/rust-testing.md</code></td><td>nextest, proptest, insta, cargo-mutants, Miri, loom, fuzzing, coverage</td></tr>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09 — Rust Refactoring Suite
+
+- Added **7 specialized Rust refactoring agents** under `agents/rust/`: architecture, scalability, multiplatform, TLS, API evolution, migration, and verification
+- Added the `rust-refactoring` senior skill in the companion skills repo; bundle copies load `rust` + `rust-refactoring`
+- Updated the bundle set (185 agents), Claude Code mirror, installer skill list, and README indexes
+- TLS agents and skill reference target the current rustls 0.23.48 stack (aws-lc-rs provider, post-quantum defaults, platform verifier 0.7)
+
+
 ## 2026-07-16 — Claude Code Conversion
 
 - **205 agents, 21 skills, 8 commands** translated from OpenCode to Claude Code and installed to `~/.claude/`
