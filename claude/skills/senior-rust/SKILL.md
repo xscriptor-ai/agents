@@ -1,13 +1,14 @@
 ---
 name: senior-rust
-description: 'Rust reference pack (editions 2021/2024, 2026 stable toolchains): ownership
-  and lifetimes, traits and generics, async/tokio and structured concurrency, error
-  handling, unsafe/FFI, axum and the data layer, embedded no_std, testing, build tooling,
-  performance, security, and observability. Use when writing, reviewing, debugging,
-  or architecting non-trivial Rust: borrow-checker fights, async cancellation, unsound
-  or unaudited unsafe, C/pyo3/wasm interop, web services with axum or actix, sqlx/diesel
-  schemas and migrations, cargo workspaces and feature flags, cross-compilation and
-  supply chain, profiling and benchmarking, or firmware on embedded-hal and embassy.'
+description: 'Rust reference pack (editions 2021/2024, stable toolchains 1.85-1.100
+  (current 1.100.x)): ownership and lifetimes, traits and generics, async/tokio and
+  structured concurrency, error handling, unsafe/FFI, axum and the data layer, embedded
+  no_std, testing, build tooling, performance, security, and observability. Use when
+  writing, reviewing, debugging, or architecting non-trivial Rust: borrow-checker
+  fights, async cancellation, unsound or unaudited unsafe, C/pyo3/wasm interop, web
+  services with axum or actix, sqlx/diesel schemas and migrations, cargo workspaces
+  and feature flags, cross-compilation and supply chain, profiling and benchmarking,
+  or firmware on embedded-hal and embassy.'
 ---
 
 # Rust
@@ -16,8 +17,8 @@ Reference pack for senior Rust work: language core, type system, async, errors, 
 
 ## Baseline (2026)
 
-- Editions 2021 and 2024 are the supported targets; new crates should start on edition 2024 unless a dependency forces otherwise. Verify upstream for exact toolchain behavior.
-- Useful floors: async fn in traits / RPITIT (1.75+), async closures and edition 2024 (1.85+), `LazyLock` (1.80+), `pin!` (1.68+), workspace lints (1.74+), `&raw` pointers (1.82+), MSRV-aware resolver v3 with edition 2024.
+- Editions 2021 and 2024 are the supported targets; edition 2024 is the newest stable edition (shipped with 1.85, Feb 2025) and new crates should start there unless a dependency forces otherwise. No Rust 2027 edition has been approved; verify upstream before assuming a new edition.
+- Useful floors: async fn in traits / RPITIT (1.75+), async closures and edition 2024 (1.85+), `LazyLock` (1.80+), `pin!` (1.68+), workspace lints (1.74+), `&raw` pointers (1.82+), trait upcasting and `get_disjoint_mut` (1.86+), let-chains in edition 2024 (1.88+), `DropGuard` / allocator API / never type `!` (1.100+), MSRV-aware resolver v3 with edition 2024.
 - Pin the toolchain in `rust-toolchain.toml`, declare `rust-version`, and test the MSRV in CI.
 - The ecosystem moves; every version range in this pack is a floor or "verify upstream", never a promise.
 
@@ -41,6 +42,7 @@ Reference pack for senior Rust work: language core, type system, async, errors, 
 | Public library API | `thiserror` enum / hand-written `Error` | `anyhow`, `String` |
 | Binary internals | `anyhow::Result` + `.context()` | custom enum per function |
 | Boundary conversion | `From`/`map_err` preserving source | `map_err(|_| …)` |
+| Infallible but `Result` is required by a trait | `Result<T, !>` / `Infallible` (alias for `!` since 1.100) | inventing a dummy error type |
 | Erased trait object boundary | `Box<dyn Error + Send + Sync>` | generic error params everywhere |
 
 ### Async Concurrency Primitive

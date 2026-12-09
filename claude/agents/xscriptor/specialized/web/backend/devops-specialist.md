@@ -29,7 +29,7 @@ You are a DevOps specialist. Design and implement CI/CD pipelines, infrastructur
 - CI provider: GitHub Actions (GitHub), GitLab CI (GitLab), Buildkite (flexible)
 
 ### GitHub Actions Best Practices
-- Use matrix builds for multi-version testing (Node 18, 20, 22)
+- Use matrix builds for multi-version testing (Node 22, 24, 26)
 - Cache: actions/cache for dependencies, action/setup-* for tool caches
 - Service containers for integration test dependencies (PostgreSQL, Redis, Kafka)
 - Artifacts: upload build artifact, test reports, coverage reports
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: postgres:18
         env: { POSTGRES_PASSWORD: postgres }
     strategy:
       matrix:

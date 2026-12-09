@@ -8,7 +8,7 @@ Everything here is a snapshot with a shelf life. Treat versions as floors, prefe
 
 | Track | Status | What it means |
 | --- | --- | --- |
-| TypeScript 5.x | stable line | all current language features; regular minors |
+| TypeScript 7.x | stable line | 7.0 stable; 7.1 RC; 6.0 bridge with the JS compiler API |
 | TypeScript 6.x | bridge release | deprecations aligned for the native compiler; verify exact changes |
 | TypeScript 7 (native, Go) | preview/early adoption | same type semantics, much faster; tooling API differences |
 | `tsgo` binary | preview | drop-in type-check gate; watch editor/plugin support |
@@ -19,7 +19,7 @@ Ecosystem-wide TypeScript features that are now expected in senior code: `satisf
 
 ## 2. Runtimes
 
-- Node.js 24 is the active LTS through 2026; Node 22 maintenance; Node 26 current. Type stripping is default on current LTS lines for erasable syntax; `node:test`, watch mode, fetch, and WebSocket are stable. Permission model and `node:sqlite` are the areas to verify per minor.
+- Node.js 26 is the active LTS; Node 24 and Node 22 maintenance; Node 27 alpha. Type stripping is default on current LTS lines for erasable syntax; `node:test`, watch mode, fetch, and WebSocket are stable. Permission model and `node:sqlite` are the areas to verify per minor.
 - Bun 1.2+ is production-viable for services you control: fast installs, native TS, built-in test/bundler, Postgres/SQLite/Redis clients. Verify Node-compat edges for heavyweight libraries.
 - Deno 2 is npm-compatible and JSR-first, with granular permissions, built-in tooling, KV/Queues, and `deno compile`.
 - Edge runtimes (Cloudflare Workers, Deno Deploy, Vercel Edge) are the default for latency-sensitive read paths; treat them as Web-API-only and keep state in KV/Durable Objects/queues.

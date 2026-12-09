@@ -1,6 +1,6 @@
 # Ecosystem 2026
 
-Scope: the state of the Go toolchain and library ecosystem in the 1.22-1.26 window, migration guidance, and the senior review checklist. Version-specific claims are floors/ranges — verify current point releases upstream.
+Scope: the state of the Go toolchain and library ecosystem in the 1.25-1.27 window, migration guidance, and the senior review checklist. Version-specific claims are floors/ranges — verify current point releases upstream.
 
 ## Toolchain timeline
 

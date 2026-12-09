@@ -224,4 +224,4 @@ import * as Clipboard from "expo-clipboard";
 - Push notifications: Expo Push API (managed) or Firebase Cloud Messaging (bare)
 
 Reference docs.expo.dev for Expo SDK specifics.
-Target iOS 17+ and Android API 34+ for new projects.
+Target iOS 18+ and Android API 36+ for new projects.

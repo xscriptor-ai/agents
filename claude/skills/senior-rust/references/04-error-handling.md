@@ -11,7 +11,7 @@ Scope: `Result`/`Option` idioms, `thiserror` versus `anyhow` policy, error conte
 | Binary top level (`main`) | `anyhow::Result<()>` or `ExitCode` |
 | Boundary between layers | convert library error into app error (`From`/`map_err`) |
 | Recoverable, expected absence | `Option<T>` |
-| Infallible by construction | plain `T`, not `Result` |
+| Infallible by construction | plain `T`; use `Result<T, !>` only where a signature demands `Result` |
 | Erased trait-object boundary | `Box<dyn Error + Send + Sync + 'static>` |
 | FFI/panic boundary | no error type; status code / `catch_unwind` (see `./05-unsafe-ffi.md`) |
 
@@ -25,6 +25,7 @@ Policy in one line: **libraries use typed errors; applications use `anyhow`; eve
 - `map_err` adds context or maps to a domain error; avoid `map_err(|_| MyError::Unknown)` which drops the cause.
 - `Result::and_then` chains fallible steps without nesting; `inspect`/`inspect_err` (Rust 1.76+, verify upstream) for logging without altering the value.
 - `try` blocks remain unstable on stable Rust; do not design APIs that need them.
+- The never type `!` is stable and `Infallible` is its alias (1.100+). `Result<T, !>` documents "cannot fail" for trait-mandated signatures; diverging expressions (`return`, `panic!`, `loop {}`) coerce to any type.
 - `main` can return `Result<(), E: Debug>`; for custom exit codes return `ExitCode` from `std::process`.
 
 ```rust
@@ -74,6 +75,12 @@ pub enum AuthError {
 - `std::backtrace::Backtrace` is stable (1.65+); `anyhow` captures a backtrace when `RUST_BACKTRACE=1` (or `full`) is set at compile/run time. Verify behavior for your toolchain.
 - Do not log and return the same error at every level; log once at the boundary where it is handled, with the chain intact.
 - Preserve typed errors for programmatic handling (e.g., HTTP 404 vs 500); use `downcast_ref` only at the edge.
+
+## Cleanup on Early Return
+
+- `?` returns early and skips the rest of the function; use RAII for cleanup instead of duplicated teardown. `core::mem::DropGuard` (1.100+) wraps a closure that runs on drop and exposes `dismiss`, replacing most hand-written guard structs.
+- Prefer existing guards first: `MutexGuard`, `TempDir`, a DB transaction that rolls back on drop. Call `dismiss()` only when you deliberately want to skip cleanup (e.g., after committing).
+- Guards are best-effort cleanup, not a transaction protocol; never rely on a `Drop` side effect that `mem::forget` can skip for correctness.
 
 ## Panic Policy
 

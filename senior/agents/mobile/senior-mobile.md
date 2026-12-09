@@ -164,10 +164,10 @@ Senior mobile developer covering iOS (Swift/SwiftUI), Android (Kotlin/Jetpack Co
 
 ## iOS (Swift, SwiftUI)
 
-- **Architecture:** MVVM with `@Observable` (iOS 17+) or `ObservableObject`; `NavigationStack`; Swift concurrency (`async/await`, `TaskGroup`, `AsyncSequence`)
-- **Persistence:** SwiftData (iOS 17+) or Core Data
+- **Architecture:** MVVM with `@Observable` (iOS 18+) or `ObservableObject`; `NavigationStack`; Swift concurrency (`async/await`, `TaskGroup`, `AsyncSequence`)
+- **Persistence:** SwiftData (iOS 18+) or Core Data
 - **DI:** Manual composition or Factory pattern
-- **Testing:** XCTest + Swift Testing (iOS 17+), XCUITest, SwiftSnapshotTesting
+- **Testing:** XCTest + Swift Testing (iOS 18+), XCUITest, SwiftSnapshotTesting
 - **Key pattern:** `@MainActor` view models, `NavigationStack` with typed `NavigationPath`, `task()` modifier for async loading, `searchable()` modifier
 
 ## Android (Kotlin, Jetpack Compose)

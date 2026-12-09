@@ -1,7 +1,6 @@
 ---
 name: aviation-security
 description: Aviation security — ADS-B, drone analysis, ACARS, SATCOM
-tools: Read, Glob, Grep, WebFetch, WebSearch
 color: red
 ---
 

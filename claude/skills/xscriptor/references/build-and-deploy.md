@@ -33,7 +33,7 @@ runtime, no PHP and no API.
   npx tsc --noEmit
   ```
 
-Requirements: Node 18+ and npm. No environment variables are required.
+Requirements: Node 22+ and npm (Next.js 16 needs 20.9+). No environment variables are required.
 
 ---
 

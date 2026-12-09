@@ -47,7 +47,7 @@ from testcontainers.postgres import PostgresContainer
 
 @pytest.fixture(scope="session")
 def engine():
-    with PostgresContainer("postgres:17-alpine") as pg:
+    with PostgresContainer("postgres:18-alpine") as pg:
         eng = create_engine(pg.get_connection_url(), future=True)
         run_migrations(eng)
         yield eng

@@ -26,7 +26,7 @@ Version floors (verify upstream; treat as minimums):
 | React SPA behind separate API | Vite + React Router | TanStack Router | no SSR complexity |
 | Vue product | Nuxt | Vite + Vue Router | conventions, Nitro server |
 | Svelte product | SvelteKit | Vite + Svelte | runes + server primitives |
-| Enterprise Angular shop | Angular 20+ | Nx + Angular | DI, signals, long-term support |
+| Enterprise Angular shop | Angular 22+ | Nx + Angular | DI, signals, long-term support |
 | Fine-grained reactive app | Solid | Svelte | smallest runtime updates |
 | Multi-runtime API | Hono | Fastify | see [06-backend-node](./06-backend-node.md) |
 
@@ -124,7 +124,7 @@ SvelteKit: `load` functions for data, form actions for mutations, `+page.server.
 
 Pitfalls: using `$effect` to compute state (use `$derived`), mutating props, mixing runes with legacy stores in new code, and event handlers using legacy `on:click` syntax.
 
-## 6. Angular 20+ signals
+## 6. Angular 22+ signals
 
 Modern Angular is standalone components, signals, and DI via `inject()`.
 

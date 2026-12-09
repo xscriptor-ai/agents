@@ -1,7 +1,6 @@
 ---
 name: maritime-energy-security
 description: Maritime and energy grid security — AIS, port OT, smart grid, IEC 61850
-tools: Read, Glob, Grep, WebFetch, WebSearch
 color: red
 ---
 

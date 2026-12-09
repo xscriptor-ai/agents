@@ -11,7 +11,7 @@ For deployment, auth, CI/CD, and observability patterns, load skill senior-deplo
 
 ## Runtime Selection
 
-| Feature | Node.js 22 | Bun 1.x | Deno 2.x |
+| Feature | Node.js 26 | Bun 1.4 | Deno 2.9 |
 |---------|------------|---------|----------|
 | Engine | V8 | JavaScriptCore | V8 |
 | TypeScript | Via transpiler | Native | Native |

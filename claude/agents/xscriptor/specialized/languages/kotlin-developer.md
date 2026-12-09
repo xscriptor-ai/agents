@@ -308,5 +308,5 @@ val events: SharedFlow<UiEvent> = MutableSharedFlow(
 - DI: Koin (multiplatform DI framework)
 
 Refer to Kotlin documentation (kotlinlang.org) for language specifics.
-Use Kotlin 2.0+ with K2 compiler for improved type inference and performance.
+Use Kotlin 2.5+ with K2 compiler for improved type inference and performance.
 Prefer kotlinx libraries over Java equivalents for multiplatform compatibility.

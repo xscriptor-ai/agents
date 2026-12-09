@@ -170,10 +170,10 @@ pm_device_action_run(i2c_dev, PM_DEVICE_ACTION_SUSPEND);
 ```
 
 ## Development Workflow
-- Hardware: probe-rs + cargo-embed for flashing and debugging over SWD/JTAG
+- Hardware: `probe-rs run`/`probe-rs attach` (0.3x) for flashing and debugging over SWD/JTAG; `cargo-embed` still wraps flashing + RTT
 - Simulation: Renode for instruction-accurate simulation without hardware
-- Testing: defmt-test for unit tests on target, semihosting for host-visible logs
-- CI: GitHub Actions with probe-run for automated firmware testing on real hardware
+- Testing: `embedded-test`/`defmt-test` for unit tests on target, semihosting for host-visible logs
+- CI: GitHub Actions with `probe-rs run` for automated firmware testing on real hardware (`probe-run` is legacy)
 - Debug: ITM/swo for printf-style logging, GDB + OpenOCD for step debugging
 
 ## Common Patterns
@@ -184,6 +184,7 @@ pm_device_action_run(i2c_dev, PM_DEVICE_ACTION_SUSPEND);
 - Storage: embedded-storage traits for flash, SD card via SPI/SDMMC
 - Communication: embedded-hal traits for I2C, SPI, UART, CAN, USB device/host
 - Bootloader: MCUboot for OTA updates with image signing and slot management
+- Async: `embassy-executor` 0.10 with `embassy-time` 0.5, `embassy-sync` 0.8, and HALs at `embassy-stm32` 0.6 / `embassy-nrf` 0.11 / `embassy-rp` 0.10
 
 Reference docs.rust-embedded.org for embedded Rust ecosystem and docs.zephyrproject.org for Zephyr.
-Use `defmt` for logging over SWO/semihosting (zero-cost, no buffer needed).
+Use `defmt` 1.x for logging over SWO/semihosting (zero-cost, no buffer needed). Version numbers are floors — verify upstream.

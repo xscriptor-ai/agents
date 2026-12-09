@@ -170,7 +170,7 @@ public String processPayment(Payment payment) {
 ### Virtual Threads (Project Loom)
 ```java
 // Platform thread per request -> Virtual thread per request
-// Enable: --enable-preview (Java 21), default in Spring Boot 3.4+
+// Enable: --enable-preview (Java 21), default in Spring Boot 4+
 try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     var futures = tasks.stream()
         .map(task -> executor.submit(() -> processTask(task)))

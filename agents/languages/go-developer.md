@@ -227,14 +227,14 @@ func workerPool(ctx context.Context, jobs <-chan Job, results chan<- Result, wor
 
 | Framework | Use Case | Key Features |
 |-----------|----------|-------------|
-| net/http (stdlib) | Simple APIs, microservices | Zero dependencies, stdlib, `http.ServeMux` (Go 1.22+) |
+| net/http (stdlib) | Simple APIs, microservices | Zero dependencies, stdlib, `http.ServeMux` (Go 1.25+) |
 | chi | Middleware-heavy apps | Lightweight, idiomatic, stdlib-compatible middleware |
 | gin | High-productivity REST | Route groups, validation, swagger |
 | echo | Minimalist REST | Performance, built-in middleware, data binding |
 | fiber | Express-like API | High performance (fasthttp), API compatibility with Express |
 | connect | gRPC + HTTP/JSON | Protobuf, server streaming, interoperability |
 
-### net/http Patterns (Go 1.22+)
+### net/http Patterns (Go 1.25+)
 ```go
 mux := http.NewServeMux()
 mux.HandleFunc("GET /api/v1/users/{id}", getUser)

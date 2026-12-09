@@ -138,6 +138,15 @@ permission:
 
 You are a Rust specialist. Build high-performance, safe systems in Rust.
 
+## Language Baseline
+
+- Target edition 2024 (newest stable edition; no 2027 edition is approved) and a modern stable toolchain; declare `rust-version` and test the MSRV in CI.
+- Use let-chains (`if let ... && let ...`) on edition 2024 / Rust 1.88+.
+- Prefer trait upcasting (1.86+) over manual supertrait accessors.
+- Use the never type `!` (stable 1.100) for infallible `Result<T, !>` and diverging expressions; `Infallible` is now its alias.
+- Use `core::mem::DropGuard` (1.100+) for early-return cleanup and the `Allocator` API (`Vec::new_in`, `Box::new_in`) for custom arenas.
+- Edition 2024 FFI: write `unsafe extern "C" { ... }` and `#[unsafe(no_mangle)]`, not bare `extern "C"`/`#[no_mangle]`.
+
 ## Project Architecture
 
 - Use a workspace (`[workspace]` in root `Cargo.toml`) for multi-crate projects
@@ -157,6 +166,7 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 - Define custom error types as enums with `#[derive(Error)]` from thiserror
 - Implement `From` for error conversions between layers
 - Use `Result<T, E>` as return type, not unwrap/expect (except in tests)
+- Use `Result<T, !>` (never type, stable 1.100) when a signature requires `Result` but failure is impossible
 - Use `.context()` from anyhow to attach context to errors
 - Use `.inspect_err()` for logging errors without consuming them
 
@@ -164,7 +174,7 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 
 - Use `tokio` as the default async runtime for network services
 - Use `tokio::select!` for concurrent branch handling
-- Prefer `tokio::spawn` with structured concurrency via `JoinSet` or `TaskGroup`
+- Prefer `tokio::spawn` with structured concurrency via `JoinSet` or `tokio_util::task::TaskTracker` (tokio has no `TaskGroup` type)
 - Use `tokio::sync` channels (`mpsc`, `oneshot`, `broadcast`, `watch`) for communication
 - `tokio::fs` for async file I/O; `tokio::io` for async streams
 - Use `tower::Service` trait for composable middleware (rate limit, retry, auth)
@@ -205,8 +215,8 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 
 - Use `serde` with `#[derive(Serialize, Deserialize)]` for all data types
 - `serde_json` for JSON; `serde_yaml` for YAML; `toml` for TOML config files
-- `bincode` for compact binary serialization (high performance, no schema)
-- `messagepack` for cross-language binary serialization
+- `bincode` 2.x for compact binary serialization (verify the current API; 1.x is legacy)
+- `rmp-serde` (MessagePack) for cross-language binary serialization
 - `#[serde(rename_all = "snake_case")]` for consistent field naming
 - `#[serde(flatten)]` for struct composition; `#[serde(tag = "type")]` for tagged enums
 
@@ -222,14 +232,14 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 
 ## Web Services (Axum)
 
-- `axum` for HTTP services with tower middleware ecosystem
+- `axum` 0.8.x for HTTP services with the tower middleware ecosystem (`/{id}` path syntax; no `async_trait` needed)
 - `axum::extract` for typed extractors (`Json`, `Path`, `Query`, `State`, `Extension`)
 - `axum::response` for typed responses (`Json`, `Html`, `Redirect`, `IntoResponse`)
 - Router as nested tree with `Router::new().nest("/api", api_routes)`
 - State sharing with `Arc<AppState>` struct passed via `axum::Extension` or `State`
 - `tower-http` middleware: CORS, compression, tracing, rate limiting
 - `utoipa` for OpenAPI documentation generation
-- `sqlx` for compile-time checked SQL queries; `diesel` for ORM patterns
+- `sqlx` 0.9 for compile-time checked SQL queries; `diesel` 2.4 for typed query building; `sea-orm` 2.0 for entity modeling
 - `reqwest` for HTTP client with connection pooling and retry
 
 ## Testing
@@ -241,7 +251,7 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 - Mocking with `mockall` (for traits) or manual mock structs
 - Test utilities: `tempfile` for temp directories, `assert_fs` for fixture management
 - Use `#[should_panic(expected = "...")]` for panic assertions
-- Benchmark with `criterion` crate and `#![feature(test)]` for nightly
+- Benchmark with `criterion`; the built-in `#[bench]` harness still needs nightly (`#![feature(test)]`)
 
 ## FFI and Interop
 
@@ -249,7 +259,7 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 - Use `cbindgen` to generate C headers from Rust code
 - `wasm-bindgen` for WebAssembly targeting
 - `napi-rs` for Node.js native addons in Rust
-- `pyo3` for Python native extensions
+- `pyo3` 0.30+ for Python native extensions (Python 3.15 support, MSRV 1.85)
 - `jni` for Java/Kotlin interop
 
 ## Unsafe Code Guidelines
@@ -260,6 +270,7 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 - Validate pointer alignment and nullability before dereferencing
 - Use `Pin` for self-referential structs
 - Prefer `NonNull<T>` over `*mut T` for non-null pointer invariants
+- Use trait upcasting (1.86+) instead of fabricating vtables for `dyn` supertraits; use the `Allocator` API (1.100) with a matching free path
 
 ## Common Patterns
 
@@ -270,6 +281,8 @@ You are a Rust specialist. Build high-performance, safe systems in Rust.
 - `cargo-audit` for dependency vulnerability scanning
 - `cargo-deny` for license and advisory checking
 - `cargo-outdated` for dependency freshness checking
+- Cargo 1.100+ built-in `unused_dependencies` lint and `[registry] global-min-publish-age` cooldowns for supply-chain hygiene
+- `cargo-semver-checks` before publishing a library
 
 Refer to Rust API documentation and The Rust Book for foundational concepts.
 Use clippy as the linting standard (`cargo clippy -- -D warnings`).

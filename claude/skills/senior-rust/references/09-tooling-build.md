@@ -95,7 +95,7 @@ strip = "none"
 - Docker: `cargo-chef` to cache dependency compilation in a separate layer; build with `--locked`.
 - Separate `target` dirs per profile/target in CI caches; cache keyed by `Cargo.lock` hash and toolchain.
 - `cargo build --workspace --all-targets` once before parallel test jobs avoids recompilation across jobs.
-- `cargo udeps` (nightly) and `cargo machete` to remove unused dependencies; both reduce compile time.
+- `cargo udeps` (nightly) and `cargo machete` to remove unused dependencies; both reduce compile time. Cargo 1.100+ also ships a built-in `unused_dependencies` lint (see Lints) that covers direct dependencies without extra tools.
 
 ## Task Runners
 
@@ -126,6 +126,7 @@ ci = "clippy --workspace --all-targets --all-features -- -D warnings"
 - `clippy::correctness` is deny-by-default; never blanket-allow it.
 - Allow lints at the narrowest scope with a reason: `#[expect(clippy::cast_possible_truncation, reason = "checked above")]` (`#[expect]` supported on modern Rust; verify upstream).
 - Test code may relax policy lints via `[lints]` on the test target or `#![cfg_attr(test, allow(...))]`.
+- Cargo's own lints (1.100+): `[workspace.lints.cargo] unused_dependencies = "warn"` flags direct dependencies that are never referenced; keep `cargo machete` for transitive/feature-only cases.
 
 ## Cross-Compilation
 
@@ -154,7 +155,7 @@ ci = "clippy --workspace --all-targets --all-features -- -D warnings"
 | `cargo-audit` | RustSec advisory DB | every CI run (or rely on cargo-deny) |
 | `cargo-vet` | audit trail for dependency reviews | org policy for high-assurance |
 | `cargo-udeps` | unused dependencies (nightly) | periodic |
-| `cargo-machete` | unused dependencies without nightly | every CI run |
+| `cargo-machete` | unused dependencies without nightly (Cargo 1.100+ has a built-in `unused_dependencies` lint) | every CI run |
 | `cargo-semver-checks` | API break detection | before release |
 | `cargo-sbom` / cyclonedx | SBOM generation | release artifacts |
 
@@ -184,6 +185,7 @@ unknown-git = "deny"
 - Tag releases, attach checksums/SBOM, and sign when the org requires it (Sigstore/cosign is common).
 - Reproducibility: pin toolchain (`rust-toolchain.toml`), commit lockfile, use `--locked`, set `SOURCE_DATE_EPOCH` where applicable, and avoid path-dependent build scripts.
 - Security response: watch RustSec advisories, have an update path for transitive deps, and CI-fail on new advisories (`cargo-deny check advisories`).
+- Dependency cooldowns (Cargo 1.100+): `[registry] global-min-publish-age = "3 days"` in `.cargo/config.toml` delays adopting freshly published versions, shrinking the window for a compromised release; raise it for high-assurance projects. `cargo install` now uses the bundled/packaged lockfile by default — verify upstream.
 
 ## Anti-Patterns
 
@@ -195,6 +197,7 @@ unknown-git = "deny"
 - Committing `cargo vendor` trees without an update process.
 - Long-lived crates.io tokens in CI.
 - Relying on `cargo update` to silently fix advisories in production releases.
+- Adopting a dependency on release day with no cooldown; a compromised or yanked version reaches production before review.
 
 ## Checklist
 
@@ -204,6 +207,6 @@ unknown-git = "deny"
 - [ ] Lint policy in `[workspace.lints]`; CI runs fmt + clippy with `-D warnings`.
 - [ ] Cross targets built and smoke-tested where shipped.
 - [ ] MSRV declared, pinned, and tested.
-- [ ] `cargo-deny`/`cargo-audit` and `cargo-semver-checks` in CI; release uses `--locked`.
+- [ ] `cargo-deny`/`cargo-audit` and `cargo-semver-checks` in CI; release uses `--locked`; dependency cooldown and `unused_dependencies` lint configured.
 - [ ] Build cache configured; clean-checkout build time measured.
 - [ ] Release process automated (version bump, changelog, publish order, artifacts).

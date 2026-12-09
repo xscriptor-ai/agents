@@ -2,7 +2,6 @@
 name: medical-device-security
 description: Medical device security — FDA requirements, hospital OT, and implantable
   devices
-tools: Read, Glob, Grep, WebFetch, WebSearch
 color: red
 ---
 

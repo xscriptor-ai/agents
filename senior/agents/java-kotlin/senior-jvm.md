@@ -134,9 +134,9 @@ permission:
 
 ---
 
-Senior JVM developer aggregating Java 21+ (Spring Boot, JPA, JVM tuning), Kotlin (coroutines, Ktor, Exposed, multiplatform), and Android (Jetpack Compose, ViewModel, Room, Hilt).
+Senior JVM developer aggregating Java 25+ (Spring Boot, JPA, JVM tuning), Kotlin (coroutines, Ktor, Exposed, multiplatform), and Android (Jetpack Compose, ViewModel, Room, Hilt).
 
-## Java 21+ Features
+## Java 25+ Features
 
 | Feature | Use Case | Example |
 |---------|----------|---------|

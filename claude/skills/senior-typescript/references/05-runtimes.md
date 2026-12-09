@@ -7,10 +7,10 @@ Version floors (verify upstream; treat as minimums):
 | Runtime | Current in 2026 | TypeScript story |
 | --- | --- | --- |
 | Node.js 22 | maintenance LTS | type stripping on recent minors |
-| Node.js 24 | active LTS | type stripping on by default |
-| Node.js 26 | current release line | verify upstream |
-| Bun | 1.2+ | native `.ts`/`.tsx`, no config |
-| Deno | 2.x | native TS, JSR-first |
+| Node.js 24 | maintenance LTS | type stripping on by default |
+| Node.js 26 | active LTS | type stripping on by default |
+| Bun | 1.4+ | native `.ts`/`.tsx`, no config |
+| Deno | 2.9+ | native TS, JSR-first |
 | Cloudflare Workers | workerd (continuous) | types via `wrangler types`; bundled TS |
 | Vercel Edge / Netlify Edge | Web-API runtimes | bundled TS, subset of Node |
 | Deno Deploy | Deno runtime | native TS |
@@ -19,7 +19,7 @@ Rule of thumb: pick the oldest supported LTS that satisfies constraints. Runtime
 
 ## 1. Node.js LTS
 
-Node 24 is the active LTS line through 2026; Node 22 stays in maintenance. New work should target Node 24 with an `engines` floor that matches the oldest deployment target your CI tests (typically `>=22`).
+Node 26 is the active LTS line; Node 24 and Node 22 stay in maintenance. New work should target Node 26 with an `engines` floor that matches the oldest deployment target your CI tests (typically `>=22`).
 
 Capabilities that changed what TypeScript services look like:
 
@@ -40,7 +40,7 @@ Capabilities that changed what TypeScript services look like:
 Type stripping constraints: only erasable syntax runs directly. `enum`, `namespace` with runtime values, parameter properties, and `import x = require()` fail unless transform mode is enabled. Enable `erasableSyntaxOnly` in tsconfig for code meant to run this way.
 
 ```jsonc
-// package.json — run TS directly on Node 24
+// package.json — run TS directly on Node 26
 {
   "type": "module",
   "engines": { "node": ">=24" },
@@ -139,7 +139,7 @@ Cloudflare specifics worth knowing: Durable Objects for coordination and per-key
 
 ## 5. Compatibility matrix
 
-| API | Node 24 | Bun 1.2+ | Deno 2 | Edge |
+| API | Node 26 | Bun 1.4+ | Deno 2.9 | Edge |
 | --- | --- | --- | --- | --- |
 | `fetch`, Web Streams | yes | yes | yes | yes |
 | `node:fs` | yes | yes | yes | no |
@@ -158,7 +158,7 @@ Portability rule: if a module must run in more than one runtime, isolate differe
 
 | Runtime | How TS executes | Caveats |
 | --- | --- | --- |
-| Node 24 | strip types, no transform | erasable syntax only; no path aliases |
+| Node 26 | strip types, no transform | erasable syntax only; no path aliases |
 | Bun | transpile-on-load | uses its own transpiler; tsconfig mostly respected |
 | Deno | native | honors `deno.json` compilerOptions; JSR types |
 | Workers/Vercel Edge | pre-bundled by platform | types come from `wrangler types`/generated env types |

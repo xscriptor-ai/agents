@@ -2,7 +2,6 @@
 name: mainframe-cyber-insurance-ediscovery-cloud
 description: Mainframe, cyber insurance, e-discovery, red team infra, and offensive
   cloud security
-tools: Read, Glob, Grep, WebFetch, WebSearch
 color: blue
 ---
 

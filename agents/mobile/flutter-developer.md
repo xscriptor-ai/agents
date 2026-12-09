@@ -244,4 +244,4 @@ final router = GoRouter(
 - Isolates for CPU-heavy operations: `Isolate.run(heavyComputation)`
 
 Reference docs.flutter.dev for Flutter specifics and api.flutter.dev for Dart.
-Target Flutter 3.24+ with Dart 3.5+ for latest features.
+Target Flutter 3.50+ with Dart 3.14+ for latest features.

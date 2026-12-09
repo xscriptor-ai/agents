@@ -45,6 +45,8 @@ SENIOR_SKILL_NAMES = {
     "api-design", "architecture", "cloud", "deployment", "go", "java-kotlin",
     "mobile", "monorepo", "observability", "performance", "python", "rust",
     "secure-coding", "security", "systems", "testing", "typescript", "web",
+    "rust-async-web", "rust-cli-tui", "rust-crypto", "rust-data",
+    "rust-embedded", "rust-observability", "rust-system-info",
 }
 
 

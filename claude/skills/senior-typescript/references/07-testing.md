@@ -182,7 +182,7 @@ Guidance: constrain arbitraries to the valid domain (dates within range, ids mat
 ```ts
 import { PostgreSqlContainer } from "@testcontainers/postgresql";
 
-const pg = await new PostgreSqlContainer("postgres:17-alpine")
+const pg = await new PostgreSqlContainer("postgres:18-alpine")
   .withDatabase("app_test")
   .start();
 process.env.DATABASE_URL = pg.getConnectionUri();

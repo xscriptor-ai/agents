@@ -25,7 +25,8 @@ Default for new projects in 2026: **axum**, because middleware, HTTP clients, gR
 - Path/query: `Path<(u64, String)>`, `Path<Struct>`, `Query<Pagination>` with serde `Deserialize`.
 - Custom extractor: implement `FromRequestParts` (no body) or `FromRequest` (consumes body) for auth/api-key.
 - Sharing HTTP clients: `reqwest::Client` is `Clone` and pools connections; build once in state with timeouts.
-- `axum` 0.7/0.8 era changed path syntax (`/{id}` instead of `/:id`) and removed `async_trait` requirements; verify exact API upstream.
+- axum 0.8 is the current stable line (0.8.x; 0.9 is in development — verify upstream before a major bump). Since 0.7/0.8 the path syntax is `/{id}`, handlers/extractors no longer need `async_trait`, and the MSRV is 1.80.
+- gRPC: `tonic` 0.14 (MSRV 1.88) shares the tower/hyper stack with axum; generate with `tonic-build`/`prost` and serve HTTP and gRPC on one listener.
 
 ```rust
 #[derive(Clone)]
@@ -76,7 +77,7 @@ async fn get_user(State(s): State<AppState>, Path(id): Path<i64>) -> Result<Json
 - Migrations: forward-only, immutable once applied; additive changes (new nullable column, backfill, then constraint) to allow rolling deploys. Never edit an applied migration.
 - N+1 detection: log query counts in dev; batch with `WHERE id = ANY($1)` or `INSERT ... ON CONFLICT`.
 - SQLite for embedded/small services with WAL mode and a single writer or a connection-pool bound of 1 for writes; libsql/turso for remote SQLite if needed.
-- SeaORM entities generated from schema drift; re-run generation in CI to catch drift.
+- Current lines (verify upstream): sqlx 0.9 (now under the transact-rs org; runtime and TLS are separate features, e.g. `runtime-tokio` plus `tls-rustls-aws-lc-rs`), diesel 2.4 with diesel-async 0.9, sea-orm 2.0. SeaORM 2.0 reworked relation modeling (relations as fields, `#[sea_orm::model]`) and streaming defaults; regenerate entities and re-check generated code after the upgrade.
 - Connection health: set `test_before_acquire`/`before_acquire` hooks; handle transient failures with retries at the repository layer.
 
 ```rust

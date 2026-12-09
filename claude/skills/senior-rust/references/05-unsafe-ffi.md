@@ -33,7 +33,10 @@ unsafe fn checksum(ptr: *const u8, len: usize) -> u32 {
 - `NonNull<T>` is covariant, null-optimized, and documents non-null invariants; use it for internal pointers.
 - `.as_ref()`/`.as_mut()` on pointers are `unsafe` and require validity; `&*ptr` needs alignment, non-null, dereferenceable, and initialized (unless the type permits uninit, e.g., `MaybeUninit`).
 - Never derive references to uninitialized memory. Use `MaybeUninit<T>` and only `assume_init` after all fields are written.
+- `core::alloc::Allocator` is stable in `core` (1.100+): `Vec::new_in`, `Box::new_in`, and `Global`/`System` enable custom allocators without `nightly`. The allocator used to free must be the one that allocated; never mix allocators across an FFI boundary.
+- `core::mem::conjure_zst` (1.100+) materializes a ZST value without unsafe construction, but it can still violate invariants when the ZST is a token/capability (e.g. a lock guard). Restrict it to ZSTs that truly carry no invariant (verify upstream).
 - Prefer safe alternatives first: slices with `get`, `split_at`, `Vec::spare_capacity_mut`, `bytemuck`/`zerocopy` for casts, `bytemuck::Pod` for plain-old-data.
+- A raw `*const dyn Trait` still carries a vtable; use trait upcasting (1.86+) to obtain a supertrait pointer. Never fabricate a vtable or `transmute` `*const dyn Sub` to `*const dyn Super`.
 
 ### Aliasing quick rules
 
@@ -66,13 +69,13 @@ async fn demo() { let fut = pin!(some_async()); fut.await; }
 - Pattern: a private owned buffer (`Vec`, `Box<[MaybeUninit<T>]>`) plus a safe API that maintains initialization and aliasing invariants; unsafe is confined to a few methods.
 - Encapsulate: `struct TinyVec<T> { buf: Vec<T>, len: usize }` internals are private; public methods take `&self`/`&mut self` and uphold invariants.
 - Use `debug_assert!` for invariants that safe callers cannot violate but bugs might.
-- Drop correctly: partially initialized values require dropping only initialized elements (`drop_in_place` on slices), and panics during drop need guards (`DropGuard`/`ManuallyDrop` patterns).
+- Drop correctly: partially initialized values require dropping only initialized elements (`drop_in_place` on slices), and panics during drop need guards (`core::mem::DropGuard` (1.100+) or `ManuallyDrop` patterns).
 - `unsafe impl Send/Sync` needs a proof: describe which fields, which synchronization makes cross-thread access safe, and why no aliasing rule is broken. If the proof needs more than three sentences, redesign.
 - Panics must not cross an unsafe abstraction boundary in a half-updated state; restore invariants before propagating panics.
 
 ## Miri
 
-- `cargo +nightly miri test` interprets MIR and checks UB, leaks, data races, and invalid values. Most useful flags: `-Zmiri-strict-provenance`, `-Zmiri-symbolic-alignment-check`, `-Zmiri-many-seeds`, and Tree Borrows (`MIRIFLAGS=-Zmiri-tree-borrows`; verify defaults as they change).
+- `cargo +nightly miri test` interprets MIR and checks UB, leaks, data races, and invalid values. Most useful flags: `-Zmiri-strict-provenance`, `-Zmiri-symbolic-alignment-check`, `-Zmiri-many-seeds`, and Tree Borrows (`MIRIFLAGS=-Zmiri-tree-borrows`; Tree Borrows implies strict provenance). The default aliasing model remains Stacked Borrows — verify upstream as the default may change.
 - Limitations: no FFI (unless shims exist), only supported targets (host-like), much slower than native, and non-deterministic timing does not exist (races are modeled). Unsupported code produces "unsupported operation" errors rather than proof of soundness.
 - Run Miri on the unsafe-heavy crate or module, not necessarily the whole workspace; use `#[cfg(miri)]` shims for syscalls and time.
 - A clean Miri run is necessary but not sufficient: concurrency bugs under real schedulers still need loom (see `./08-testing.md`) and stress tests.
@@ -105,7 +108,7 @@ pub extern "C" fn span_free(s: Span) {
 
 ## Python and WebAssembly Interop
 
-- pyo3 (0.2x line, verify upstream):
+- pyo3 (0.30+ line, supports Python 3.15 and MSRV 1.85; verify upstream):
   - Prefer the `Bound<'py, T>` API; `#[pyfunction]`/`#[pymodule]`; `Python::attach`/`with_gil` has evolved — verify current naming upstream.
   - The GIL protects Python objects but not Rust data; do not block holding the GIL, release it for long Rust work (`py.allow_threads` or equivalent).
   - Map `Result<T, E>` to `PyErr` with `From<E> for PyErr`; keep error translation at the boundary.

@@ -10,7 +10,7 @@ Version floors (verify upstream; treat as minimums):
 | npm trusted publishing | registry feature | OIDC, no long-lived token |
 | `npm audit signatures` | npm 8.7+ | registry signature verification |
 | Trusted Types | Chromium/Edge | Firefox/Safari partial; feature-detect |
-| Node permission model | Node 22/24 | `--permission`, verify stability |
+| Node permission model | Node 24/26 | `--permission`, verify stability |
 | `require(esm)` | Node 22.12+/23+ | reduces risky interop shims |
 
 ## 1. npm supply chain

@@ -1,6 +1,6 @@
 # Project Layout and Tooling
 
-Scope: repository structure, modules and workspaces, toolchain and tool directives, linters, code generation, build tags, cross-compilation, and release mechanics for Go 1.22-1.26.
+Scope: repository structure, modules and workspaces, toolchain and tool directives, linters, code generation, build tags, cross-compilation, and release mechanics for Go 1.25-1.27.
 
 ## Layout
 

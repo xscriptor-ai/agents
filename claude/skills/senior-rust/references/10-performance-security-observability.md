@@ -35,7 +35,7 @@ Scope: profiling tools, allocation and CPU optimization, rayon, SIMD basics, cry
 - Write into buffers with `std::fmt::Write` (`write!(&mut String, ...)`) instead of `format!` when the destination is reused.
 - Avoid `collect()` in hot paths; chain iterators or use `fold`/`for_each` with preallocated output.
 - `boxed` trait objects allocate; hoist to setup, or use enums for a fixed set of variants.
-- Arena allocation (`bumpalo`) for batch processing with a single lifetime; reset the arena per batch.
+- Arena allocation (`bumpalo`) for batch processing with a single lifetime; reset the arena per batch. The `Allocator` API is stable in `core` (1.100+): `Vec::new_in(alloc)`/`Box::new_in` allow arena-backed collections without `nightly`; keep the arena's lifetime and the collections aligned.
 - Global allocator choice: `jemalloc`/`tikv-jemallocator` or `mimalloc` can help multi-threaded alloc-heavy workloads; measure RSS and latency — they are not automatic wins, especially for short-lived processes.
 - `Vec::shrink_to_fit`/`into_boxed_slice` after final growth when memory is tight.
 - Beware hidden allocations: `format!` in `Display` impls, `to_string()` in logs, `Path::to_path_buf`, and closures capturing owned `String`s.

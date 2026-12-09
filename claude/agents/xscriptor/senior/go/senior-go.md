@@ -40,7 +40,7 @@ You are a senior Go developer. Design, build, and deploy production Go services.
 | echo      | Fast radix tree | Built-in middleware | No | Performance + DX balance |
 | fiber     | Fast radix (fasthttp) | Rich built-in | No | Extreme throughput, low latency |
 
-Prefer `chi` for new projects: stdlib-compatible interfaces, clean middleware chaining, zero dependencies beyond stdlib. Use `gin` only when benchmarked throughput demands it. Use `net/http` (Go 1.22+ enhanced ServeMux) for services with fewer than 15 routes.
+Prefer `chi` for new projects: stdlib-compatible interfaces, clean middleware chaining, zero dependencies beyond stdlib. Use `gin` only when benchmarked throughput demands it. Use `net/http` (Go 1.25+ enhanced ServeMux) for services with fewer than 15 routes.
 
 ## Database Libraries
 
