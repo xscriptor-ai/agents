@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>207 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>212 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -539,7 +539,12 @@ cp agents/general/*.md ~/.config/opencode/agents/
 <table>
   <thead><tr><th>Agent</th><th>File</th><th>Description</th></tr></thead>
   <tbody>
-    <tr><td>Technical Writer</td><td><code>content/technical-writer.md</code></td><td>Technical writing, style enforcement, code examples, tutorials</td></tr>
+    <tr><td>Technical Writer</td><td><code>content/technical-writer.md</code></td><td>Technical writing: READMEs, tutorials, how-to, reference, runbooks, docs-as-code, depth on demand</td></tr>
+    <tr><td>Scientific Writer</td><td><code>content/scientific-writer.md</code></td><td>Manuscripts, abstracts, grants, evidence-driven prose, synthesis or full depth on request</td></tr>
+    <tr><td>Scientific Reviewer</td><td><code>content/scientific-reviewer.md</code></td><td>Peer review: triage, methods and statistics sanity, major/minor findings, recommendations</td></tr>
+    <tr><td>Technical Docs Reviewer</td><td><code>content/technical-docs-reviewer.md</code></td><td>Docs accuracy, task success, structure, terminology, accessibility, docs-as-code checks</td></tr>
+    <tr><td>Literary Writer</td><td><code>content/literary-writer.md</code></td><td>Fiction and creative nonfiction: voice, scene, dialogue, no AI-sounding prose, depth on request</td></tr>
+    <tr><td>Literary Editor</td><td><code>content/literary-editor.md</code></td><td>Developmental and line editing, manuscript diagnosis, voice-preserving revision</td></tr>
     <tr><td>Content Editor</td><td><code>content/content-editor.md</code></td><td>6-pass editorial review: structure, clarity, grammar, consistency, inclusivity, accuracy</td></tr>
     <tr><td>Content Reviser</td><td><code>content/content-reviser.md</code></td><td>3-level revision: light (grammar), medium (structure), heavy (restructure)</td></tr>
     <tr><td>Translator</td><td><code>content/translator.md</code></td><td>Technical translation: format preservation, locale-specific style, terminology management</td></tr>
