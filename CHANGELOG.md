@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Document Writing and Review Suite
+
+- Added **5 specialized content agents**: `scientific-writer`, `scientific-reviewer`, `technical-docs-reviewer`, `literary-writer`, and `literary-editor`
+- Upgraded `technical-writer` with the new skill-backed workflow, depth control, and anti-generic style rules
+- Added the `writing-craft`, `scientific-writing`, `technical-writing`, and `literary-writing` content skills in the companion skills repo (18 references)
+- New agents write in the user's language, default to a compact synthesis, expand to full depth on request, and avoid emojis and generic model prose
+- Updated the Claude Code mirror, installer content-skill list, and README indexes
+
 ## 2026-12-09 — Rust Refactoring Suite
 
 - Added **7 specialized Rust refactoring agents** under `agents/rust/`: architecture, scalability, multiplatform, TLS, API evolution, migration, and verification
