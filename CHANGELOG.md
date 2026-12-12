@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12 — Documentation Levels, Code Extraction, and Plain Prose Suite
+
+- Added **3 specialized content agents**: `documentation-architect` (L0-L4 coverage and governance), `code-docs-extractor` (verified facts from source, tests, config, and history), and `plain-prose-writer` (prosaic scientific-technical prose, no poetry or generic model cadence)
+- Added the `documentation-levels`, `code-to-docs`, and `plain-prose` content skills in the companion skills repo (14 references)
+- The new agents document at the right level, grade every claim by evidence with source anchors, and forbid poetic, marketing, and normalized model prose
+- Updated the Claude Code mirror, installer content-skill list, and README indexes
+
 ## 2026-12-10 — Document Writing and Review Suite
 
 - Added **5 specialized content agents**: `scientific-writer`, `scientific-reviewer`, `technical-docs-reviewer`, `literary-writer`, and `literary-editor`

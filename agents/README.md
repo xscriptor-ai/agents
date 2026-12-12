@@ -2,7 +2,7 @@
 
 <p>A collection of ready-to-use <a href="https://opencode.ai/docs/agents">OpenCode agent definitions</a> organized by context and specialization. Each agent is a markdown file with YAML frontmatter that configures its behavior, permissions, and system prompt.</p>
 
-<p><strong>212 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
+<p><strong>215 agents</strong> across <strong>28 specialization groups</strong>. All agents are <strong>model-agnostic</strong> and work with Claude, GPT, DeepSeek, or any other LLM provider available in OpenCode.</p>
 
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a></p>
 
@@ -543,6 +543,9 @@ cp agents/general/*.md ~/.config/opencode/agents/
     <tr><td>Scientific Writer</td><td><code>content/scientific-writer.md</code></td><td>Manuscripts, abstracts, grants, evidence-driven prose, synthesis or full depth on request</td></tr>
     <tr><td>Scientific Reviewer</td><td><code>content/scientific-reviewer.md</code></td><td>Peer review: triage, methods and statistics sanity, major/minor findings, recommendations</td></tr>
     <tr><td>Technical Docs Reviewer</td><td><code>content/technical-docs-reviewer.md</code></td><td>Docs accuracy, task success, structure, terminology, accessibility, docs-as-code checks</td></tr>
+    <tr><td>Documentation Architect</td><td><code>content/documentation-architect.md</code></td><td>Plans L0-L4 documentation levels, coverage matrices, ownership and freshness triggers</td></tr>
+    <tr><td>Code-to-Docs Extractor</td><td><code>content/code-docs-extractor.md</code></td><td>Extracts verified facts from source, tests, config and history into anchored documentation</td></tr>
+    <tr><td>Plain Prose Writer</td><td><code>content/plain-prose-writer.md</code></td><td>Scientific-technical prose in a prosaic register: no poetry, no generic model prose</td></tr>
     <tr><td>Literary Writer</td><td><code>content/literary-writer.md</code></td><td>Fiction and creative nonfiction: voice, scene, dialogue, no AI-sounding prose, depth on request</td></tr>
     <tr><td>Literary Editor</td><td><code>content/literary-editor.md</code></td><td>Developmental and line editing, manuscript diagnosis, voice-preserving revision</td></tr>
     <tr><td>Content Editor</td><td><code>content/content-editor.md</code></td><td>6-pass editorial review: structure, clarity, grammar, consistency, inclusivity, accuracy</td></tr>
@@ -589,7 +592,7 @@ cp agents/general/*.md ~/.config/opencode/agents/
 <p>Repository: <a href="https://github.com/xscriptor-ai/agents">github.com/xscriptor-ai/agents</a><br>
 Agents: <code>agents/</code> | Skills: <code>skills/</code> | Scripts: <code>scripts/</code></p>
 
-<p>All 189 agents (plus 24 senior agents and 31 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
+<p>All 215 agents (plus 24 senior agents and 40 skills) can be installed via script, npx, or manually. The installers copy to <code>~/.config/opencode/agents/</code> and <code>~/.config/opencode/skills/</code> where OpenCode discovers them automatically.</p>
 
 <h3>Option 1: npx (No Install)</h3>
 
@@ -610,7 +613,7 @@ npx @xscriptor/ai-agents --anthropic
 # To project
 npx @xscriptor/ai-agents --project</code></pre>
 
-<h3>All 189 Specialized Agents by Group</h3>
+<h3>All 215 Specialized Agents by Group</h3>
 
 <ul>
   <li>  <strong>General</strong> (21): code-reviewer, security-auditor, docs-writer, api-docs, refactor-agent, db-migrator, test-writer, dependency-auditor, performance-analyzer, pr-manager, release-manager, agent-creator, security-researcher, tech-researcher, research-lead, scientific-researcher, literary-researcher, cultural-researcher, psychology-researcher, trends-researcher, mega-researcher</li>
@@ -634,7 +637,7 @@ npx @xscriptor/ai-agents --project</code></pre>
   <li><strong>Security / Blue Team</strong> (7): threat-hunting, incident-response, detection-engineering, threat-intelligence, vulnerability-management, soc-automation, digital-forensics</li>
   <li><strong>Security / Purple Team</strong> (2): purple-team, purple-team-automation</li>
   <li><strong>Security / AI &amp; ML</strong> (1): ai-ml-security</li>
-  <li>  <strong>Content</strong> (7): technical-writer, content-editor, content-reviser, translator, markdown-architect, markdown-html, markdown-editor</li>
+  <li>  <strong>Content</strong> (15): technical-writer, scientific-writer, scientific-reviewer, technical-docs-reviewer, documentation-architect, code-docs-extractor, plain-prose-writer, literary-writer, literary-editor, content-editor, content-reviser, translator, markdown-architect, markdown-html, markdown-editor</li>
   <li><strong>Observability</strong> (3): observability-specialist, opentelemetry-specialist, log-management-architect</li>
   <li><strong>Compliance</strong> (7): soc2-specialist, gdpr-specialist, grc-automation, pci-dss-specialist, hipaa-specialist, fedramp-specialist, sox-itgc-specialist</li>
   <li><strong>Systems</strong> (11): bash-zsh-specialist, linux-specialist, macos-specialist, linux-hardening, macos-hardening, ir-scripting, offensive-shell-scripting, network-security, windows-specialist, container-orchestration, storage-engineering</li>
